@@ -1,0 +1,793 @@
+/* ==========================================================================
+   COMPONENTES.CSS
+   Sitio Ikigai 生き甲斐 · Fase 2, Programación Web (213025)
+
+   Acá están las piezas que se repiten por todo el sitio: botones, etiquetas,
+   celdas, citas, índices, barra de progreso, escala del test, cuadrantes de
+   resultado y fichas.
+
+   Una regla que me puse en todo este archivo: esquinas rectas, sin sombras y
+   sin degradados. Es kanso 簡素, simplicidad quitando y no agregando. Cada
+   efecto que se agrega compite por la atención con lo que ya estaba, así
+   que en vez de decorar, quito.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. BOTONES
+   -------------------------------------------------------------------------- */
+
+/* Les di 3.5rem de alto mínimo, que son 56 px. Es más de lo que se ve
+   normalmente, y es a propósito: en el celular un botón pequeño obliga a
+   apuntar con precisión, y eso deja por fuera a quien tiene temblor en las
+   manos o poca precisión en los dedos. Con 56 px se le atina sin mirar. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-8);
+  min-height: 3.5rem;
+  padding: var(--esp-16) var(--esp-32);
+  border: var(--regla) solid transparent;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: var(--txt-cuerpo);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s linear, color 0.15s linear;
+}
+
+/* El principal, fondo rojo con letra blanca: 5.32:1, cumple AA. */
+.boton--primario {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+.boton--primario:hover { background-color: var(--color-texto); border-color: var(--color-texto); }
+
+/* El secundario va solo con borde. Le puse 2 px, el mismo grosor de todos
+   los filetes del sitio, para que no parezca de otro sistema. */
+.boton--contorno {
+  background-color: transparent;
+  border-color: var(--color-texto);
+  color: var(--color-texto);
+}
+
+.boton--contorno:hover { background-color: var(--color-texto); color: var(--color-fondo); }
+
+/* Este es para cuando el botón queda sobre una banda roja: ahí lo
+   invierto, fondo blanco y letra roja, porque un botón rojo sobre rojo no
+   se vería. */
+.boton--inverso {
+  background-color: var(--color-blanco);
+  border-color: var(--color-blanco);
+  color: var(--color-acento);
+}
+
+.boton--inverso:hover { background-color: var(--color-texto); border-color: var(--color-texto); color: var(--color-blanco); }
+
+
+/* --------------------------------------------------------------------------
+   2. ETIQUETAS DE SECCIÓN
+   -------------------------------------------------------------------------- */
+
+/* Es uno de los cuatro usos que me permití para el rojo. El rojo sobre el
+   fondo da 4.76:1, así que cumple para texto normal a cualquier tamaño y lo
+   puedo usar tranquilo a 12 px.
+
+   El filete de 2 px de la izquierda no está por contraste sino para no
+   depender del color: quiero que la etiqueta se siga distinguiendo del
+   texto normal aunque alguien la vea en blanco y negro o la imprima. */
+.etiqueta {
+  display: inline-block;
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-acento);
+  border-left: var(--regla) solid var(--color-acento);
+  padding-left: var(--esp-8);
+}
+
+.etiqueta--sin-filete { border-left: 0; padding-left: 0; }
+
+
+/* --------------------------------------------------------------------------
+   3. CELDA DE PILAR
+   -------------------------------------------------------------------------- */
+
+/* El enlace cubre toda la celda y no solo el título. Parece un detalle,
+   pero en el celular hace mucha diferencia: si solo el título fuera enlace,
+   habría que atinarle a una línea de texto, y así toda la celda sirve. */
+.celda-pilar {
+  display: block;
+  padding: var(--esp-32) var(--esp-24);
+  text-decoration: none;
+  border-bottom: var(--regla) solid var(--color-texto);
+  transition: background-color 0.15s linear;
+}
+
+.celda-pilar:hover { background-color: var(--color-seleccion); }
+
+.celda-pilar__numero {
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-acento);
+}
+
+.celda-pilar__kanji {
+  display: block;
+  font-size: var(--txt-kanji);
+  line-height: 1.2;
+  margin-block: var(--esp-16) var(--esp-8);
+}
+
+.celda-pilar__titulo { margin-bottom: var(--esp-16); }
+
+.celda-pilar__texto { color: var(--color-texto-2); }
+
+/* Las líneas verticales entre celdas. Se las quito a la primera para que
+   no quede una línea suelta pegada al borde izquierdo. */
+@media (min-width: 40rem) {
+  .celda-pilar { border-left: var(--regla) solid var(--color-texto); }
+  .pilares-fila > :nth-child(odd) .celda-pilar,
+  .pilares-fila > :first-child .celda-pilar { border-left: 0; }
+}
+
+@media (min-width: 56.25rem) {
+  .celda-pilar { border-left: var(--regla) solid var(--color-texto); }
+  .pilares-fila > :nth-child(odd) .celda-pilar { border-left: var(--regla) solid var(--color-texto); }
+  .pilares-fila > :first-child .celda-pilar { border-left: 0; }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. CITA CON FILETE
+   -------------------------------------------------------------------------- */
+
+.cita {
+  margin: 0;
+  border-left: var(--regla) solid var(--color-acento);
+  padding-left: var(--esp-24);
+  font-size: var(--txt-h3);
+  line-height: 1.5;
+}
+
+.cita__autor {
+  display: block;
+  margin-top: var(--esp-16);
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-texto-2);
+  font-style: normal;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. ÍNDICE DE ANCLAS
+   -------------------------------------------------------------------------- */
+
+/* Cuatro filas que llevan a su bloque más abajo. Este índice tiene una
+   segunda función que me importa: repite en texto la misma información que
+   está dentro del diagrama, así que quien no pueda ver el gráfico la recibe
+   igual. */
+.indice__fila { border-bottom: var(--regla) solid var(--color-regla); }
+
+.indice__fila:first-child { border-top: var(--regla) solid var(--color-texto); }
+
+.indice__enlace {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-24);
+  padding-block: var(--esp-24);
+  min-height: 3.5rem;
+  text-decoration: none;
+}
+
+.indice__enlace:hover { background-color: var(--color-seleccion); }
+
+.indice__numero {
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  font-weight: 700;
+  color: var(--color-acento);
+  letter-spacing: 0.16em;
+}
+
+.indice__kanji { font-size: var(--txt-h3); }
+
+.indice__texto { color: var(--color-texto-2); }
+
+
+/* --------------------------------------------------------------------------
+   6. BARRA DE PROGRESO
+   -------------------------------------------------------------------------- */
+
+/* El avance se ve por lo largo de la barra, pero además va escrito en
+   número al lado: "03 / 12". Lo hice así porque es difícil calcular a ojo
+   cuánto lleva una barra, y si alguien no distingue el rojo del gris, la
+   barra sola no le dice nada. Con el número, el dato le llega a todos.
+
+   En el HTML le puse role="progressbar" porque no hay una etiqueta nativa
+   que sirva para mostrar un avance ya hecho sin un control asociado;
+   <progress> es para otra cosa. Es de los pocos lugares del proyecto donde
+   usé ARIA, y solo porque el HTML no me daba la pieza que necesitaba. */
+.progreso__riel {
+  flex: 1;
+  height: var(--esp-8);
+  background-color: var(--color-regla);
+}
+
+.progreso__relleno { height: 100%; background-color: var(--color-acento); }
+
+.progreso__contador {
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. ESCALA LIKERT
+   -------------------------------------------------------------------------- */
+
+/* Acá usé los botones de radio del navegador y solo les cambié el color
+   con accent-color, en vez de dibujar circulitos con divs como se ve en
+   tantos formularios.
+
+   La diferencia no es de estética. Un radio nativo ya trae todo: se agrupa
+   solo, se recorre con las flechas del teclado, el lector de pantalla lo
+   anuncia bien y funciona con el modo de alto contraste del sistema. Si lo
+   dibujo yo, me toca reconstruir todo eso con ARIA y JavaScript, y en esta
+   fase no hay JavaScript. Me fui por la opción que ya funciona.
+
+   Cada fila mide 56 px y lleva su número del 1 al 5 a la vista, así que la
+   opción elegida se reconoce por el control, por el número y por el fondo.
+   Nunca solo por el color. */
+.escala { border: 0; margin: 0; padding: 0; }
+
+.escala__leyenda { padding: 0; margin-bottom: var(--esp-24); }
+
+.escala__opcion { border-top: var(--regla) solid var(--color-regla); }
+
+.escala__opcion:last-child { border-bottom: var(--regla) solid var(--color-regla); }
+
+/* La etiqueta cubre toda la fila, para que se pueda hacer clic en
+   cualquier parte y no solo en el circulito de 20 px. */
+.escala__etiqueta {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-24);
+  min-height: 3.5rem;
+  padding: var(--esp-16) var(--esp-16);
+  cursor: pointer;
+}
+
+.escala__radio {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-acento);
+  flex-shrink: 0;
+}
+
+.escala__numero {
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  min-width: 1.5rem;
+}
+
+.escala__radio:checked ~ .escala__numero { color: var(--color-acento); }
+
+.escala__etiqueta:has(.escala__radio:checked) { background-color: var(--color-seleccion); }
+
+.escala__etiqueta:hover { background-color: var(--color-seleccion); }
+
+
+/* --------------------------------------------------------------------------
+   8. CUADRANTES DE RESULTADO
+   -------------------------------------------------------------------------- */
+
+/* Los cuatro pilares del resultado se pintan con el mismo rojo, más o
+   menos intenso según el porcentaje, nunca con cuatro colores distintos.
+   Así mantengo el sistema de un solo color, y además el gráfico le sirve a
+   quien tiene dificultad para distinguir colores, porque lo que cambia es
+   la intensidad y no el tono. Cada cuadrante lleva también su porcentaje
+   escrito, así que el dato no depende del color.
+
+   El tope del 55 % tiene su razón. Sin ese tope, el cuadrante del 91 %
+   quedaría tan oscuro que su texto bajaría a 4.2:1, por debajo del mínimo.
+   Con el tope, el peor caso queda en 5.43:1 y la diferencia entre
+   cuadrantes se sigue notando. Preferí limitar el efecto antes que perder
+   el nivel AA en la parte más llamativa de la página. */
+.cuadrantes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--regla);
+  background-color: var(--color-texto);
+  border: var(--regla) solid var(--color-texto);
+}
+
+.cuadrante {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--esp-32);
+  min-height: 11rem;
+  padding: var(--esp-24);
+  /* El color lo pongo como una capa encima del fondo y no con opacidad en
+     el elemento, porque la opacidad también le bajaría el contraste al
+     texto. Así el texto queda intacto y la mezcla da siempre lo mismo. */
+  background-color: var(--color-fondo);
+  background-image: linear-gradient(
+    rgb(215 0 58 / calc(var(--tinte, 0) * 55%)),
+    rgb(215 0 58 / calc(var(--tinte, 0) * 55%))
+  );
+}
+
+.cuadrante__kanji { font-size: var(--txt-kanji); line-height: 1; }
+
+.cuadrante__nombre {
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-texto);
+}
+
+.cuadrante__cifra {
+  font-size: var(--txt-h2);
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. FIGURAS
+   -------------------------------------------------------------------------- */
+
+/* Las fotos van dentro de figure. Todas respetan la proporción exacta del
+   boceto, y por eso cuando cambié los recuadros provisionales por las
+   fotografías reales la maquetación no se movió ni un pixel. */
+.figura { margin: 0; }
+
+.figura__pie {
+  margin-top: var(--esp-8);
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-texto-2);
+}
+
+
+/* --------------------------------------------------------------------------
+   10. FICHAS Y TABLA
+   -------------------------------------------------------------------------- */
+
+/* Las uso en la página de Cultura. Separo con filetes y espacio, no con
+   tarjetas flotando, para no romper el kanso del resto del sitio. */
+.fichas { display: grid; gap: var(--esp-32); }
+
+.ficha {
+  border-top: var(--regla) solid var(--color-texto);
+  padding-top: var(--esp-24);
+}
+
+.ficha__titulo { margin-bottom: var(--esp-8); }
+
+.ficha__glosa {
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-texto-2);
+  margin-bottom: var(--esp-16);
+}
+
+@media (min-width: 40rem) {
+  .fichas { grid-template-columns: repeat(2, 1fr); gap: var(--esp-56); }
+}
+
+@media (min-width: 56.25rem) {
+  .fichas--tres { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* La tabla de colores es una tabla de verdad, con scope en los
+   encabezados. La habría podido armar con divs y grid, pero entonces el
+   lector de pantalla no podría relacionar cada celda con su columna, y
+   leída en voz alta sería una lista de datos sueltos. Si el contenido es
+   una tabla, uso la etiqueta de tabla. */
+.tabla-envoltura { overflow-x: auto; }
+
+/* Fase 3: la envoltura recibe el foco (tabindex="0" en el HTML) para que
+   quien usa teclado pueda desplazar la tabla con las flechas en el celular.
+   El contorno es el mismo de todo el sitio. */
+.tabla-envoltura:focus-visible { outline-offset: 4px; }
+
+.tabla {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla caption {
+  text-align: left;
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-texto-2);
+  padding-bottom: var(--esp-16);
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--esp-16) var(--esp-24) var(--esp-16) 0;
+  border-bottom: var(--regla) solid var(--color-regla);
+  vertical-align: top;
+}
+
+.tabla thead th { border-bottom-color: var(--color-texto); }
+
+
+/* --------------------------------------------------------------------------
+   11. LISTA DE REFERENCIAS
+   -------------------------------------------------------------------------- */
+
+/* Sangría francesa, como pide APA. Las referencias van al final de cada
+   página y no escondidas en otra sección, porque en la Fase 1 me puse como
+   meta que cada afirmación tuviera su fuente a la vista de quien la lee. */
+.referencias li {
+  padding-left: var(--esp-32);
+  text-indent: calc(var(--esp-32) * -1);
+  margin-bottom: var(--esp-16);
+  max-width: var(--medida-larga);
+  /* Esta línea la agregué al probar el sitio a 390 px. El DOI del estudio de
+     Sone es una sola "palabra" de 45 caracteres sin espacios, y como el
+     navegador no la podía partir, se salía de la pantalla y dejaba mover la
+     página de lado en el celular. Con overflow-wrap le permito cortar la URL
+     donde haga falta, y así no hay desplazamiento horizontal. */
+  overflow-wrap: anywhere;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. NOTA DE ALCANCE Y VALORES DE LA DEMOSTRACIÓN
+
+   Tres piezas que antes tenía como estilos en línea y que pasé a clases
+   después de la revisión del tutor.
+   -------------------------------------------------------------------------- */
+
+/* La nota que aclara que el test es una vista estática. Aparece igual en las
+   dos páginas del test, así que tenía más sentido como una sola clase que
+   repetida en cada una. */
+.nota-alcance {
+  margin-top: var(--esp-24);
+  color: var(--color-texto-2);
+}
+
+/* El avance de la barra en la pregunta 3 de 12. Como en esta fase el test es
+   estático, el valor queda fijo en una clase. Cuando el test funcione de
+   verdad, este ancho lo pondrá el JavaScript según la pregunta en la que
+   vaya la persona. */
+.progreso__relleno--03 { width: 25%; }
+
+/* La intensidad de cada cuadrante del resultado, según su porcentaje. Solo
+   le paso el número a la variable --tinte, y la regla de .cuadrante hace el
+   resto con el tope del 55 % que expliqué más arriba. */
+.tinte-37 { --tinte: 0.37; }
+.tinte-54 { --tinte: 0.54; }
+.tinte-82 { --tinte: 0.82; }
+.tinte-91 { --tinte: 0.91; }
+
+
+/* ==========================================================================
+   FASE 4 · ELEMENTOS DINÁMICOS
+   Todo lo que sigue es el estilo de lo que js/main.js hace aparecer: el menú
+   desplegable, el slider y el mensaje de bienvenida. Lo dejé al final y
+   separado para que se vea de un vistazo qué agregó esta fase sobre la
+   anterior. Siguen las mismas reglas del resto del archivo: esquinas rectas,
+   sin sombras, sin degradados, y el rojo solo donde el sistema lo permite.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   13. MENÚ DESPLEGABLE DE "LOS 4 PILARES"
+   -------------------------------------------------------------------------- */
+
+/* El elemento del menú que tiene submenú lleva el enlace y el botón uno al
+   lado del otro. */
+.navegacion__item--submenu {
+  display: flex;
+  align-items: center;
+}
+
+/* El botón solo existe si hay JavaScript, y viene con el atributo hidden.
+   Esta regla es necesaria porque display: inline-flex le gana al hidden que
+   trae el navegador por defecto. */
+.navegacion__alternar[hidden] { display: none; }
+
+/* En el celular el botón mide 2 rem de ancho y no los 2.75 de alto: la fila
+   del menú es justa y, con un botón más ancho, "Cultura" se caía a una segunda
+   fila y el encabezado fijo ocupaba más pantalla. En computador recupera los
+   2.75 rem (más abajo). El alto sí se mantiene en 2.75 rem, que es lo que
+   cuenta para tocarlo con el dedo. */
+.navegacion__alternar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* La flecha es un cuadrado con dos bordes, girado. No uso una imagen ni un
+   carácter para que tome el color del texto y gire con una transición, y el
+   lector de pantalla no la lee: el botón ya se anuncia con su etiqueta oculta
+   y con el estado aria-expanded. */
+.navegacion__flecha {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: var(--regla) solid currentColor;
+  border-bottom: var(--regla) solid currentColor;
+  transform: translateY(-0.125rem) rotate(45deg);
+  transition: transform 0.15s linear;
+}
+
+.navegacion__alternar[aria-expanded="true"] .navegacion__flecha {
+  transform: translateY(0.125rem) rotate(225deg);
+}
+
+/* En el celular el panel ocupa todo el ancho, justo debajo del encabezado.
+   El encabezado es fijo, así que el panel se coloca respecto a él. Cerrado
+   no ocupa lugar (display: none), por lo que tampoco lo recorre el teclado
+   ni lo lee el lector de pantalla. */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: var(--esp-8) var(--margen-lateral);
+  background-color: var(--color-fondo);
+  border-bottom: var(--regla) solid var(--color-texto);
+}
+
+.submenu--abierto { display: block; }
+
+.submenu__enlace {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-16);
+  min-height: 3rem;
+  padding-block: var(--esp-8);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.submenu__enlace:hover { background-color: var(--color-seleccion); }
+
+.submenu__kanji {
+  min-width: 3.5rem;
+  font-size: 1.125rem;
+}
+
+/* "Historia del término" no es un pilar: va separada con un filete y sin
+   kanji, con la sangría que le corresponde para quedar alineada con los
+   nombres de arriba. */
+.submenu__enlace--aparte {
+  margin-top: var(--esp-8);
+  padding-top: var(--esp-16);
+  border-top: var(--regla) solid var(--color-regla);
+  padding-left: calc(3.5rem + var(--esp-16));
+  font-weight: 400;
+}
+
+/* En computador el encabezado se alinea al centro, así que estiro la
+   navegación a todo el alto del encabezado: de esa forma el panel nace justo
+   en el borde de abajo y el mouse no pasa por un hueco al bajar del enlace al
+   submenú. */
+@media (min-width: 56.25rem) {
+  .navegacion { align-self: stretch; display: flex; }
+  .navegacion__lista { align-items: stretch; }
+  .navegacion__lista > li { display: flex; align-items: center; }
+
+  .navegacion__item--submenu { position: relative; }
+  .navegacion__alternar { min-width: 2.75rem; }
+
+  .submenu {
+    top: calc(100% + var(--regla));
+    left: 0;
+    right: auto;
+    min-width: 20rem;
+    padding: var(--esp-8) 0;
+    border: var(--regla) solid var(--color-texto);
+  }
+
+  .submenu__enlace { padding-inline: var(--esp-24); }
+  .submenu__enlace--aparte { padding-left: calc(var(--esp-24) + 3.5rem + var(--esp-16)); }
+}
+
+
+/* --------------------------------------------------------------------------
+   14. SLIDER DE LOS CUATRO PILARES
+   -------------------------------------------------------------------------- */
+
+.slider-cabecera {
+  display: grid;
+  gap: var(--esp-16);
+  margin-bottom: var(--esp-56);
+}
+
+/* Sin JavaScript las cuatro escenas se ven una debajo de otra, separadas por
+   un filete. Es el estado base y por eso el CSS del slider "de verdad" solo
+   se activa cuando el script avisa con la clase slider--listo. */
+.diapositiva {
+  display: grid;
+  gap: var(--esp-32);
+  padding-block: var(--esp-32);
+  border-top: var(--regla) solid var(--color-regla);
+}
+
+.diapositiva:first-child { border-top: 0; padding-top: 0; }
+
+.diapositiva__imagen img {
+  width: 100%;
+  aspect-ratio: 600 / 396;
+  object-fit: cover;
+}
+
+.diapositiva__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-16);
+  align-self: center;
+}
+
+.diapositiva__titulo {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Entre que la página carga y el script arma el slider pasan unos
+   milisegundos. Si en ese lapso se vieran las cuatro escenas apiladas, la
+   página daría un salto al armarse. Por eso, apenas hay JavaScript, escondo
+   de entrada las escenas 2 a 4. */
+.js .slider:not(.slider--listo) .diapositiva:nth-child(n+2) { display: none; }
+
+/* Slider armado: las cuatro escenas se ponen en la misma celda de una
+   cuadrícula y solo la activa es visible. Así la altura del conjunto es
+   siempre la de la escena más alta y los botones de abajo no suben y bajan
+   cada vez que cambia la diapositiva, que es lo más molesto de un slider
+   automático. Las escenas inactivas quedan con visibility: hidden y no con
+   display: none para que sigan ocupando su lugar en la celda; con
+   visibility: hidden tampoco las lee el lector de pantalla. */
+.slider--listo .slider__vista { display: grid; }
+
+.slider--listo .diapositiva {
+  grid-area: 1 / 1;
+  padding-block: 0;
+  border-top: 0;
+}
+
+.slider--listo .diapositiva[hidden] { visibility: hidden; }
+
+/* Un fundido corto al entrar la escena, que el script activa con la clase
+   diapositiva--entra solo cuando hay un cambio (no al cargar la página). Con
+   "reducir movimiento" activado, la regla general de base.css lo reduce a
+   nada. */
+.diapositiva--entra { animation: diapositiva-entra 0.4s linear; }
+
+@keyframes diapositiva-entra {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.slider__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-16);
+  margin-top: var(--esp-32);
+  padding-top: var(--esp-24);
+  border-top: var(--regla) solid var(--color-texto);
+}
+
+.slider__numeros {
+  display: flex;
+  gap: var(--esp-8);
+}
+
+/* El selector de escena va con número y no con un puntito de color. La
+   escena actual se reconoce por el fondo oscuro invertido y por
+   aria-current, nunca solo por el color. 3 rem de lado: más que los 44 px
+   que recomienda WCAG 2.2 para el área táctil. */
+.slider__numero {
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0;
+  border: var(--regla) solid var(--color-regla);
+  background: transparent;
+  color: inherit;
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.slider__numero:hover { border-color: var(--color-texto); }
+
+.slider__numero[aria-current="true"] {
+  background-color: var(--color-texto);
+  border-color: var(--color-texto);
+  color: var(--color-fondo);
+}
+
+@media (min-width: 56.25rem) {
+  .diapositiva {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--esp-80);
+  }
+
+  .slider__numeros { margin-left: auto; }
+}
+
+
+/* --------------------------------------------------------------------------
+   15. MENSAJE DE BIENVENIDA
+   -------------------------------------------------------------------------- */
+
+/* Un filete a la izquierda y no una caja: es la misma forma que la cita del
+   sitio, y no compite con el titular. El saludo japonés va en el color del
+   texto y no en rojo, porque el rojo está reservado para cuatro usos y este
+   no es uno de ellos. */
+.saludo {
+  padding-left: var(--esp-16);
+  border-left: var(--regla) solid var(--color-texto);
+}
+
+.saludo__texto { font-weight: 700; }
+
+.saludo__japones { margin-left: var(--esp-8); }
+
+.saludo__lectura {
+  margin-left: var(--esp-8);
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  color: var(--color-texto-2);
+}
+
+.saludo__pregunta {
+  display: block;
+  margin-top: var(--esp-8);
+  color: var(--color-texto-2);
+}
+
+
+/* En pantallas angostas el espacio entre las opciones del menú baja de 16 a
+   8 px. Con el botón de la flecha agregado, la fila de cuatro opciones es la
+   justa, y prefiero ganarle ese ancho al espacio entre palabras y no mandar
+   "Cultura" a una segunda fila, que alargaba el encabezado fijo. */
+@media (max-width: 39.999rem) {
+  .navegacion__lista { column-gap: var(--esp-8); }
+}

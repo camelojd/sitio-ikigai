@@ -1,0 +1,591 @@
+/* ==========================================================================
+   LAYOUT.CSS
+   Sitio Ikigai 生き甲斐 · Fase 2, Programación Web (213025)
+
+   Acá está la maquetación: el marco, el encabezado, el pie y la estructura
+   de cada banda de las tres pantallas que dibujé en el wireframe.
+
+   Lo trabajé mobile first: las reglas base son para el celular, con una sola
+   columna de 390 px, y los puntos de corte van agregando cosas hasta llegar a
+   la retícula de 1440 del computador. Lo hice en ese orden porque en la
+   Fase 1 definí que el público entra sobre todo desde el celular, y porque es
+   más limpio partir de lo sencillo e ir sumando que partir de lo complejo e
+   ir quitando.
+
+   Mis tres puntos de corte:
+     40rem    (640 px)  aparecen las dos primeras columnas
+     56.25rem (900 px)  maquetación completa de computador
+     75rem    (1200 px) el contenedor llega a su ancho máximo
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. MARCO Y RITMO VERTICAL
+   -------------------------------------------------------------------------- */
+
+/* El marco de 1440 px del wireframe. Hay bandas que en el boceto van de
+   borde a borde de la pantalla: la portada, la fila de pilares y los bloques
+   de pilar. Las limito a este ancho porque en un monitor grande se
+   despegarían del contenedor de 1200 y el sitio perdería su eje. */
+.marco {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+/* Ma 間. Creo que es la decisión que más defiendo de todo el sistema: el
+   espacio vacío entre secciones no es espacio que sobra, es parte del
+   diseño. Uso 80 px en el celular y 120 en el computador, los dos de mi
+   escala. */
+.banda {
+  padding-block: var(--esp-80);
+}
+
+@media (min-width: 56.25rem) {
+  .banda { padding-block: var(--esp-120); }
+}
+
+/* El filete de 2 px es, junto con el espacio, lo único que uso para
+   separar bloques. Nada de tarjetas con sombra ni cajas flotando: eso es
+   kanso. */
+.banda--con-regla { border-top: var(--regla) solid var(--color-regla); }
+
+
+/* --------------------------------------------------------------------------
+   2. ENCABEZADO Y NAVEGACIÓN PRINCIPAL
+   88 px de alto, se queda pegado arriba al bajar por la página y tiene un
+   filete de 2 px abajo.
+   -------------------------------------------------------------------------- */
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--color-fondo);
+  border-bottom: var(--regla) solid var(--color-texto);
+}
+
+.cabecera__interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-16);
+  padding-block: var(--esp-16);
+}
+
+/* El logo es texto y no una imagen. Así se puede seleccionar, copiar y
+   leer con lector de pantalla, y además no pesa nada. */
+.marca {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--esp-8);
+  font-weight: 700;
+  font-size: var(--txt-h3);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.marca__kanji { color: var(--color-acento); font-size: 1rem; }
+
+/* Acá tomé una decisión que quiero explicarle, porque va en contra de lo
+   que se ve en casi todos los sitios: en el celular no escondo el menú
+   detrás del botón de tres rayitas. Las cuatro opciones bajan a una segunda
+   fila y se quedan a la vista.
+
+   La razón es que esta fase es solo HTML y CSS, sin JavaScript. Para hacer
+   un menú desplegable sin JavaScript toca usar una casilla de verificación
+   escondida, y el problema es que el lector de pantalla la anuncia como lo
+   que es, una casilla, y no como un botón que abre un menú. Preferí que las
+   cuatro opciones estén siempre visibles y se puedan alcanzar con el
+   tabulador, antes que armar un control que se anuncia mal. Con cuatro
+   opciones se puede; si fueran doce, la decisión sería otra.
+
+   Eso sí, me tocó ajustarlo después de probarlo en un celular de 390 px. En
+   la primera versión "Cultura" quedaba sola en una segunda fila y el
+   selector de idioma bajaba a una tercera, así que el encabezado ocupaba
+   casi media pantalla y, como es fijo, tapaba el contenido al bajar. Lo
+   resolví así: el logo y el idioma comparten la primera fila, y el menú
+   pasa completo a la segunda con un espacio más corto entre opciones para
+   que las cuatro quepan juntas. Uso order para cambiar solo la posición
+   visual; en el HTML el menú sigue antes del idioma, que es el orden en que
+   lo recorre el teclado y el lector de pantalla. */
+.navegacion { flex: 1 0 100%; order: 3; }
+
+.navegacion__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-8) var(--esp-16);
+}
+
+.navegacion__enlace {
+  display: inline-block;
+  padding-block: var(--esp-8);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navegacion__enlace:hover { text-decoration: underline; }
+
+/* La página en la que uno está. La marco con el rojo, pero también con un
+   filete abajo, porque si fuera solo el color, quien no distinga el rojo no
+   sabría en qué página va. Es el mismo criterio que apliqué en el test y en
+   los resultados. */
+.navegacion__enlace[aria-current="page"] {
+  color: var(--color-acento);
+  border-bottom: var(--regla) solid var(--color-acento);
+}
+
+/* El selector de idioma dice el nombre del idioma y no usa banderas. Eso
+   lo decidí desde la Fase 1 y lo mantengo: una bandera representa un país,
+   no un idioma. El español no es solo de España, y ponerle esa bandera
+   dejaría por fuera a la mayoría de los que lo hablamos. */
+.idiomas {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-8);
+  margin-left: auto;
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.idiomas__separador { color: var(--color-texto-2); }
+
+.idiomas__activo {
+  color: var(--color-acento);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (min-width: 56.25rem) {
+  .cabecera__interior {
+    flex-wrap: nowrap;
+    gap: var(--esp-56);
+    min-height: var(--alto-header);
+    padding-block: 0;
+  }
+  .navegacion { flex: 0 1 auto; margin-left: auto; order: 0; }
+  .navegacion__lista { gap: var(--esp-32); }
+  .idiomas { margin-left: 0; }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. PORTADA
+   720 px de alto en dos columnas de 840 y 600. La foto llega hasta el borde
+   derecho del marco.
+   -------------------------------------------------------------------------- */
+
+.hero { display: grid; }
+
+/* Los 120 px de espacio no son relleno, son parte del contenido. En el
+   wireframe ese vacío está medido igual que el titular, y es lo que hace que
+   el bloque respire en vez de verse apretado contra el borde. */
+.hero__texto {
+  padding: var(--esp-80) var(--margen-lateral);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--esp-32);
+}
+
+.hero__titular { font-size: var(--txt-h1); }
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-16);
+}
+
+/* En el celular la foto va debajo del texto y no encima. Lo dejé así
+   porque en una pantalla de 390 px lo primero que la persona necesita saber
+   es de qué se trata el sitio, y una foto ocupando toda la pantalla demora
+   esa respuesta. */
+.hero__imagen img { width: 100%; object-fit: cover; }
+
+@media (min-width: 56.25rem) {
+  .hero {
+    /* Los 840 y 600 del wireframe escritos como proporción 7:5, para que la
+       relación se mantenga en cualquier ancho y no solo en 1440. */
+    grid-template-columns: 7fr 5fr;
+    align-items: stretch;
+    min-height: 45rem; /* los 720 px del boceto */
+  }
+  .hero__texto { padding-block: var(--esp-120); }
+  .hero__imagen { height: 100%; }
+  .hero__imagen img { height: 100%; }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. SECCIÓN "¿QUÉ ES EL IKIGAI?"
+   -------------------------------------------------------------------------- */
+
+.dos-columnas {
+  display: grid;
+  /* Fase 3: cuando la foto no carga (conexión lenta, ahorro de datos o
+     ruta rota) el navegador muestra el texto alternativo en su lugar, y ese
+     texto hacía que la columna única del celular midiera 568 px: la página
+     se salía de la pantalla justo en el caso en que el alt tiene que servir.
+     minmax(0, 1fr) obliga a la columna a no pasar del ancho disponible. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-56);
+}
+
+.dos-columnas__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-24);
+  align-self: center;
+}
+
+@media (min-width: 56.25rem) {
+  .dos-columnas {
+    /* En el boceto estas columnas miden 520 y 544 con 136 de separación.
+       El 136 no está en mi escala de espaciado, así que lo resolví con dos
+       columnas iguales y una separación de 120, que sí está. En pantalla la
+       diferencia es de unos 20 px, y a cambio el sistema queda coherente.
+       Preferí eso a meter un valor suelto que rompiera la regla. */
+    grid-template-columns: 1fr 1fr;
+    gap: var(--esp-120);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. FILA DE LOS CUATRO PILARES
+   -------------------------------------------------------------------------- */
+
+.pilares-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-24);
+  margin-bottom: var(--esp-56);
+}
+
+.pilares-fila {
+  display: grid;
+  border-top: var(--regla) solid var(--color-texto);
+}
+
+/* Cuatro celdas en computador, dos en tableta y una lista en el celular.
+   Nunca las dejo en cuatro columnas en pantalla pequeña, porque el texto
+   quedaría en columnitas de dos palabras. */
+@media (min-width: 40rem) {
+  .pilares-fila { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 56.25rem) {
+  .pilares-fila { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. BANDA PÓSTER
+   -------------------------------------------------------------------------- */
+
+/* Es el único bloque de color fuerte de la portada, y es a propósito.
+   Como es el único, se lleva toda la atención sin que yo tenga que
+   agrandarlo ni ponerle sombra. Si hubiera tres bloques así, ninguno
+   resaltaría. */
+.banda-acento {
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+}
+
+.banda-poster__cita {
+  font-size: var(--txt-cita);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--esp-24);
+}
+
+/* El nombre del autor va en blanco puro. Al principio lo había puesto con
+   opacidad al 85 % y se veía bien, pero cuando lo medí daba 4.06:1 sobre el
+   rojo, y eso no alcanza el mínimo de 4.5:1 para texto normal. La
+   diferencia con la cita la marco con el tamaño, 12 px contra 44, que ya es
+   bastante, y así no pierdo contraste. */
+.banda-poster__autor { color: var(--color-blanco); }
+
+
+/* --------------------------------------------------------------------------
+   7. LLAMADO AL TEST
+   -------------------------------------------------------------------------- */
+
+.llamado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-32);
+}
+
+@media (min-width: 56.25rem) {
+  .llamado {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-80);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   8. PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+
+.pie {
+  border-top: var(--regla) solid var(--color-texto);
+  padding-block: var(--esp-56);
+}
+
+.pie__columnas {
+  display: grid;
+  gap: var(--esp-32);
+  margin-bottom: var(--esp-56);
+}
+
+.pie__titulo {
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-texto-2);
+  margin-bottom: var(--esp-16);
+}
+
+.pie__lista { display: flex; flex-direction: column; gap: var(--esp-8); }
+
+.pie__legal {
+  border-top: var(--regla) solid var(--color-regla);
+  padding-top: var(--esp-24);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-16) var(--esp-32);
+  color: var(--color-texto-2);
+}
+
+/* Las cuatro columnas del boceto pasan a dos y luego a una. Uso 1fr en
+   vez de los 264 px exactos para que las columnas se repartan el ancho que
+   haya y no quede un hueco a la derecha. */
+@media (min-width: 40rem) {
+  .pie__columnas { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 56.25rem) {
+  .pie__columnas {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--esp-56);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   9. CABECERA DE LAS PÁGINAS INTERNAS
+   -------------------------------------------------------------------------- */
+
+/* Estas cabeceras no llevan imagen y no fue olvido. Las páginas internas
+   entran de una a contenido pesado, y un bloque de texto sobre fondo limpio
+   sirve de respiro antes. Una foto ahí solo agregaría ruido y peso. */
+.cabecera-pagina { padding-block: var(--esp-56) var(--esp-80); }
+
+.migas { margin-bottom: var(--esp-32); color: var(--color-texto-2); }
+
+.migas__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-8);
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.migas__separador { color: var(--color-regla); }
+
+.cabecera-pagina__titulo { font-size: var(--txt-h1-int); }
+
+.cabecera-pagina__bajada { margin-top: var(--esp-24); }
+
+@media (min-width: 56.25rem) {
+  .cabecera-pagina { padding-block: var(--esp-80) var(--esp-120); }
+}
+
+
+/* --------------------------------------------------------------------------
+   10. SECCIÓN DEL DIAGRAMA DE CUATRO CÍRCULOS
+   -------------------------------------------------------------------------- */
+
+.diagrama { display: grid; gap: var(--esp-56); align-items: start; }
+
+.diagrama__figura { max-width: 32.5rem; } /* los 520 px del boceto */
+
+/* La nota sobre quién hizo el diagrama. La puse debajo del gráfico y no
+   escondida en un pie de página porque es la postura central de todo el
+   proyecto: el diagrama de los cuatro círculos no es japonés, y quiero que
+   eso se lea al lado del diagrama y no en letra pequeña en otra parte. */
+.diagrama__nota {
+  margin-top: var(--esp-24);
+  color: var(--color-texto-2);
+  font-size: var(--txt-meta);
+  font-family: var(--fuente-mono);
+  line-height: 1.6;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 56.25rem) {
+  .diagrama { grid-template-columns: 520fr 560fr; gap: var(--esp-120); }
+}
+
+
+/* --------------------------------------------------------------------------
+   11. BLOQUES DE PILAR
+   -------------------------------------------------------------------------- */
+
+.bloque-pilar {
+  display: grid;
+  gap: var(--esp-32);
+  padding-block: var(--esp-56);
+  border-top: var(--regla) solid var(--color-regla);
+}
+
+.bloque-pilar__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-24);
+  align-self: center;
+  padding-inline: var(--margen-lateral);
+}
+
+.bloque-pilar__imagen img { width: 100%; }
+
+@media (min-width: 56.25rem) {
+  .bloque-pilar {
+    /* 600 de imagen y 840 de texto dentro del marco de 1440. */
+    grid-template-columns: 5fr 7fr;
+    gap: var(--esp-80);
+    padding-block: var(--esp-80);
+    min-height: 25rem; /* los 400 px del boceto */
+  }
+  /* En los bloques pares la foto se pasa al otro lado. Lo resolví poniendo
+     los dos elementos en la misma fila y cambiándoles la columna, en vez de
+     duplicar el HTML. Esta alternancia es wabi-sabi aplicado: busco una
+     asimetría controlada y no una retícula en espejo, que con cuatro
+     bloques seguidos se volvería monótona. */
+  .bloque-pilar:nth-child(even) .bloque-pilar__imagen { grid-column: 2; grid-row: 1; }
+  .bloque-pilar:nth-child(even) .bloque-pilar__texto  { grid-column: 1; grid-row: 1; }
+}
+
+
+/* --------------------------------------------------------------------------
+   12. TEST: CABECERA Y BARRA DE PROGRESO
+   -------------------------------------------------------------------------- */
+
+/* Antes de empezar dejo claro cuánto cuesta: cuántas preguntas son,
+   cuánto se demora y que no hay que registrarse. La gente decide mejor si
+   empieza sabiendo en qué se está metiendo, y así se abandona menos a mitad
+   de camino. */
+.metadatos-test {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-16) var(--esp-32);
+  margin-top: var(--esp-32);
+  color: var(--color-texto-2);
+}
+
+/* La barra se queda pegada justo debajo del encabezado. Para ubicarla
+   uso la misma variable de altura del encabezado: si algún día cambio esa
+   altura, la barra se acomoda sola y no queda tapada. */
+.progreso {
+  position: sticky;
+  top: var(--alto-header);
+  z-index: 40;
+  background-color: var(--color-fondo);
+  border-bottom: var(--regla) solid var(--color-regla);
+  padding-block: var(--esp-24);
+}
+
+.progreso__interior {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-24);
+}
+
+
+/* --------------------------------------------------------------------------
+   13. TEST: PREGUNTA
+   -------------------------------------------------------------------------- */
+
+.pregunta__enunciado {
+  font-size: var(--txt-pregunta);
+  line-height: 1.2;
+  margin-block: var(--esp-24) var(--esp-56);
+}
+
+.pregunta__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--esp-16);
+  margin-top: var(--esp-56);
+}
+
+
+/* --------------------------------------------------------------------------
+   14. TEST: RESULTADOS
+   -------------------------------------------------------------------------- */
+
+.resultado { display: grid; gap: var(--esp-56); align-items: start; }
+
+.resultado__titular {
+  font-size: var(--txt-cita);
+  margin-block: var(--esp-16) var(--esp-32);
+}
+
+.resultado__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-16);
+  margin-top: var(--esp-32);
+}
+
+.recomendacion {
+  margin-top: var(--esp-56);
+  border-top: var(--regla) solid var(--color-texto);
+  padding-top: var(--esp-32);
+}
+
+@media (min-width: 56.25rem) {
+  .resultado { grid-template-columns: 520fr 624fr; gap: var(--esp-80); }
+}
+
+
+/* --------------------------------------------------------------------------
+   15. PORTAL DE IDIOMA
+   -------------------------------------------------------------------------- */
+
+/* Esta es la página de entrada del sitio. No la hice con redirección
+   automática, a propósito: si redirigiera de una, esta página nunca se
+   vería y mandaría a todo el mundo a una sola de las dos versiones. Todo el
+   proyecto parte de que ninguno de los dos idiomas es el principal, así que
+   la persona escoge. */
+.portal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--esp-56);
+  padding: var(--esp-80) var(--margen-lateral);
+}
+
+/* Las dos líneas del titular, una por idioma, van una debajo de la otra. */
+.portal h1 > span { display: block; }
+
+.portal__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-24);
+}

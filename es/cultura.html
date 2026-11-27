@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cultura japonesa aplicada al diseño de este sitio</title>
+  <meta name="description" content="La paleta tradicional, los símbolos y los seis principios estéticos japoneses que sustentan las decisiones de interfaz de este sitio, y los riesgos que evita.">
+
+  <link rel="alternate" hreflang="es" href="cultura.html">
+  <link rel="alternate" hreflang="en" href="../en/culture.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+
+  <!-- Fase 4: todo el JavaScript del sitio, en un solo archivo externo. Va en el
+       head y sin defer a propósito: lo primero que hace es poner la clase "js" en
+       <html>, y así el CSS del menú y del slider se aplica desde el primer pintado. -->
+  <script src="../js/main.js"></script>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <a class="salto-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+
+      <a class="marca" href="index.html">
+        IKIGAI
+        <span class="marca__kanji kanji" lang="ja">生き甲斐</span>
+      </a>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="index.html">Inicio</a></li>
+          <!-- Fase 4: "Los 4 Pilares" ahora despliega un submenú. El enlace sigue
+               llevando a su página y el botón de al lado abre la lista; son dos
+               controles porque un mismo elemento no puede ser enlace y botón a la
+               vez. El botón y el panel solo funcionan con JavaScript (js/main.js);
+               sin él, el enlace principal sigue ahí y nada se rompe. -->
+          <li class="navegacion__item navegacion__item--submenu" data-submenu>
+            <a class="navegacion__enlace" href="pilares.html">Los 4 Pilares</a>
+            <button class="navegacion__alternar" type="button" aria-expanded="false" aria-controls="submenu-pilares" hidden>
+              <span class="solo-lectores">Mostrar u ocultar el submenú de Los 4 Pilares</span>
+              <span class="navegacion__flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="submenu" id="submenu-pilares">
+              <li><a class="submenu__enlace" href="pilares.html#pilar-01"><span class="submenu__kanji kanji" lang="ja">情熱</span> Pasión</a></li>
+              <li><a class="submenu__enlace" href="pilares.html#pilar-02"><span class="submenu__kanji kanji" lang="ja">使命</span> Misión</a></li>
+              <li><a class="submenu__enlace" href="pilares.html#pilar-03"><span class="submenu__kanji kanji" lang="ja">職業</span> Profesión</a></li>
+              <li><a class="submenu__enlace" href="pilares.html#pilar-04"><span class="submenu__kanji kanji" lang="ja">天職</span> Vocación</a></li>
+              <li><a class="submenu__enlace submenu__enlace--aparte" href="pilares.html#historia">Historia del término</a></li>
+            </ul>
+          </li>
+          <li><a class="navegacion__enlace" href="test.html">Test de Ikigai</a></li>
+          <li><a class="navegacion__enlace" href="cultura.html" aria-current="page">Cultura</a></li>
+        </ul>
+      </nav>
+
+      <nav class="idiomas" aria-label="Idioma">
+        <span class="idiomas__activo" aria-current="true">
+          <span class="solo-lectores">Idioma actual: </span>ES
+        </span>
+        <span class="idiomas__separador" aria-hidden="true">|</span>
+        <a href="../en/culture.html" hreflang="en" lang="en">
+          EN<span class="solo-lectores"> (English)</span>
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <div class="cabecera-pagina">
+      <div class="contenedor">
+
+        <nav class="migas" aria-label="Ruta de navegación">
+          <ol class="migas__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li class="migas__separador" aria-hidden="true">/</li>
+            <li><span aria-current="page">Cultura</span></li>
+          </ol>
+        </nav>
+
+        <h1 class="cabecera-pagina__titulo">La cultura como decisión de diseño</h1>
+        <p class="cabecera-pagina__bajada medida-media">Cada elemento cultural que aparece aquí se traduce en una decisión concreta y verificable de interfaz. El objetivo es que la referencia no quede reducida a ornamento.</p>
+
+      </div>
+    </div>
+
+
+    <!-- ==================================================================
+         BLOQUE 1 · LA PALETA DE COLORES
+         Usé una tabla de verdad y no divs con grid. El contenido es una
+         tabla, y sin las etiquetas de tabla el lector de pantalla no puede
+         relacionar cada celda con su columna: leída en voz alta sería una
+         lista de datos sueltos. Por eso también van los scope en los
+         encabezados.
+         ================================================================== -->
+    <section class="banda banda--con-regla" aria-labelledby="titulo-paleta">
+      <div class="contenedor">
+
+        <p class="etiqueta">Bloque 01</p>
+        <h2 class="espacio-arriba-24" id="titulo-paleta">La paleta cromática tradicional</h2>
+        <p class="medida-larga espacio-arriba-24">Los colores tradicionales japoneses, dentō-shoku <span class="kanji" lang="ja">伝統色</span>, tienen nombre propio, referente natural y asociaciones simbólicas estables. Emplear uno de ellos no es una elección estética arbitraria, sino la aplicación de un código cultural preexistente. El sitio trabaja con cuatro.</p>
+
+        <div class="tabla-envoltura espacio-arriba-56" tabindex="0" role="region" aria-labelledby="leyenda-tabla-colores">
+          <table class="tabla">
+            <caption id="leyenda-tabla-colores">Colores empleados y su función en la interfaz</caption>
+            <thead>
+              <tr>
+                <th scope="col">Color</th>
+                <th scope="col">Código</th>
+                <th scope="col">Significado cultural</th>
+                <th scope="col">Uso en el sitio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="kanji" lang="ja">紅</span> Kurenai</th>
+                <td>#D7003A</td>
+                <td>Energía vital, protección y vida. Presente en santuarios y en los sellos personales.</td>
+                <td>Único color de acento. Botón primario, etiquetas, navegación activa y bandas póster.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="kanji" lang="ja">墨色</span> Sumi-iro</th>
+                <td>#201E1D</td>
+                <td>Tinta de caligrafía. Remite al trazo y a la palabra escrita.</td>
+                <td>Texto de cuerpo y titulares. Sobre el fondo alcanza 14.86 a 1.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="kanji" lang="ja">鼠色</span> Nezumi-iro</th>
+                <td>#6B6B6B</td>
+                <td>Gris ratón. Es el matiz sobrio de la paleta tradicional.</td>
+                <td>Texto secundario y metadatos. Cumple el nivel AA con 4.77 a 1.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="kanji" lang="ja">白</span> Shiro</th>
+                <td>#F3F2F2</td>
+                <td>Pureza y vacío significante, el ma. Espacio de respiración.</td>
+                <td>Fondo dominante de todo el sitio. Sostiene el principio kanso.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================================================================
+         BLOQUE 2 · SÍMBOLOS
+         Cada símbolo va con su escritura original, cómo se lee y qué
+         significa. Un kanji suelto sin explicación sería decoración exótica,
+         que es justo lo que me propuse evitar en la investigación cultural.
+         ================================================================== -->
+    <section class="banda banda--con-regla" aria-labelledby="titulo-simbolos">
+      <div class="contenedor">
+
+        <p class="etiqueta">Bloque 02</p>
+        <h2 class="espacio-arriba-24" id="titulo-simbolos">Símbolos y su lugar en el sitio</h2>
+        <p class="medida-larga espacio-arriba-24">Cada símbolo se asocia a una idea concreta del contenido y no a una evocación genérica de lo japonés. Dos de ellos sostienen además la tensión central del tema: el ikigai se apoya en actividades cotidianas y transitorias, pero produce un sentido de vida duradero.</p>
+
+        <div class="fichas espacio-arriba-56">
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">桜</span> Sakura</h3>
+            <p class="ficha__glosa">Flor del cerezo</p>
+            <p>Impermanencia y belleza de lo transitorio: el valor de aquello que dura poco.</p>
+          </article>
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">富士山</span> Fujisan</h3>
+            <p class="ficha__glosa">Monte Fuji</p>
+            <p>Estabilidad, permanencia y grandeza serena. Es el contrapunto del sakura.</p>
+          </article>
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">鶴</span> Tsuru</h3>
+            <p class="ficha__glosa">Grulla</p>
+            <p>Longevidad, paz y perseverancia. Asociada al voto de las mil grullas de papel.</p>
+          </article>
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">蓮</span> Hasu</h3>
+            <p class="ficha__glosa">Flor de loto</p>
+            <p>Pureza e iluminación. Florece sobre el barro sin mancharse.</p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================================================================
+         BLOQUE 3 · PRINCIPIOS ESTÉTICOS
+         A cada principio le puse al lado una decisión concreta de este mismo
+         sitio. Es la forma de que el principio no se quede en adorno: si no
+         puedo decir qué cambió gracias a él, sobra.
+         ================================================================== -->
+    <section class="banda banda--con-regla" aria-labelledby="titulo-principios">
+      <div class="contenedor">
+
+        <p class="etiqueta">Bloque 03</p>
+        <h2 class="espacio-arriba-24" id="titulo-principios">Seis principios y su traducción a la interfaz</h2>
+        <p class="medida-larga espacio-arriba-24">La estética tradicional japonesa aporta principios que operan sobre la composición del espacio y no sobre el ornamento. Esa característica los hace directamente traducibles a variables de interfaz: cada uno de los seis produjo un cambio que se puede señalar en este mismo sitio.</p>
+
+        <div class="fichas fichas--tres espacio-arriba-56">
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">簡素</span> Kanso</h3>
+            <p class="ficha__glosa">Simplicidad</p>
+            <p>Un solo llamado a la acción por sección, menú de cuatro entradas, sin carruseles ni ventanas emergentes.</p>
+          </article>
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">自然</span> Shizen</h3>
+            <p class="ficha__glosa">Naturalidad</p>
+            <p>Fotografía real en blanco y negro en lugar de ilustración genérica. Nada de trazos de pincel imitando el alfabeto latino.</p>
+          </article>
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">侘寂</span> Wabi-sabi</h3>
+            <p class="ficha__glosa">Belleza de lo imperfecto</p>
+            <p>Los bloques de pilar alternan de lado en vez de espejarse. Asimetría controlada frente a retícula perfecta.</p>
+          </article>
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">渋い</span> Shibui</h3>
+            <p class="ficha__glosa">Elegancia contenida</p>
+            <p>Jerarquía construida con tamaño y con filetes de 2 px. Un único color de acento, con cuatro usos permitidos.</p>
+          </article>
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">静寂</span> Seijaku</h3>
+            <p class="ficha__glosa">Quietud</p>
+            <p>Interlineado de 1.7 en el cuerpo y separación de 80 a 120 px entre secciones. Sin audio ni video automáticos.</p>
+          </article>
+
+          <article class="ficha">
+            <h3 class="ficha__titulo"><span class="kanji" lang="ja">間</span> Ma</h3>
+            <p class="ficha__glosa">Espacio e intervalo</p>
+            <p>El vacío entendido como contenido. Los 120 px de aire del hero están medidos igual que el titular.</p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================================================================
+         BLOQUE 4 · RIESGOS DE REPRESENTACIÓN
+         Pongo los riesgos y cómo los evité en la misma página. Prefiero
+         decir dónde el proyecto se habría podido ir por el estereotipo, en
+         vez de dar por hecho que no pasó.
+         ================================================================== -->
+    <section class="banda banda--con-regla" aria-labelledby="titulo-riesgos">
+      <div class="contenedor">
+
+        <p class="etiqueta">Bloque 04</p>
+        <h2 class="espacio-arriba-24" id="titulo-riesgos">Riesgos de representación cultural</h2>
+        <p class="medida-larga espacio-arriba-24">Trabajar sobre una cultura de amplia visibilidad internacional expone el proyecto a reproducir su representación estereotipada. Estos son los cuatro riesgos que identifiqué y lo que hace el sitio para evitarlos.</p>
+
+        <ul class="fichas espacio-arriba-56">
+          <li class="ficha">
+            <h3 class="ficha__titulo">Exotización</h3>
+            <p>Reducir la cultura japonesa a un repertorio de clichés visuales como geishas, torii o katanas. El sistema gráfico los excluye y emplea composición, ritmo y espacio vacío como marcadores culturales.</p>
+          </li>
+          <li class="ficha">
+            <h3 class="ficha__titulo">Descontextualización lingüística</h3>
+            <p>Usar términos japoneses sin glosa. Todo término aparece con su escritura original, su romanización y su traducción en la primera aparición, y lleva el atributo lang para el lector de pantalla.</p>
+          </li>
+          <li class="ficha">
+            <h3 class="ficha__titulo">Conflicto entre fidelidad y accesibilidad</h3>
+            <p>Emplear colores tradicionales en funciones para las que no son aptos. Se midió el contraste de cada uno y se le asignó la función para la que es técnicamente apto, sin alterar el color.</p>
+          </li>
+          <li class="ficha">
+            <h3 class="ficha__titulo">Atribución incorrecta</h3>
+            <p>Presentar contenidos de origen occidental como saber japonés tradicional. El diagrama de cuatro círculos aparece siempre con su autoría y su fecha.</p>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+
+    <section class="banda banda--con-regla" aria-labelledby="titulo-referencias">
+      <div class="contenedor">
+        <h2 id="titulo-referencias">Referencias</h2>
+        <ul class="referencias espacio-arriba-32">
+          <li>Koren, L. (1994). <i>Wabi-sabi for artists, designers, poets and philosophers</i>. Stone Bridge Press.</li>
+          <li>Nielsen, J. (2020). <i>10 usability heuristics for user interface design</i>. Nielsen Norman Group. https://www.nngroup.com/articles/ten-usability-heuristics/</li>
+          <li>World Wide Web Consortium. (2023). <i>Web Content Accessibility Guidelines (WCAG) 2.2</i>. https://www.w3.org/TR/WCAG22/</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+
+      <div class="pie__columnas">
+
+        <div>
+          <p class="marca">IKIGAI <span class="marca__kanji kanji" lang="ja">生き甲斐</span></p>
+          <p>Sitio divulgativo bilingüe sobre el ikigai, con atención a la
+            diferencia entre su sentido japonés y su adaptación occidental.</p>
+        </div>
+
+        <nav aria-label="Páginas del sitio">
+          <h2 class="pie__titulo">Sitio</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="pilares.html">Los 4 Pilares</a></li>
+            <li><a href="test.html">Test de Ikigai</a></li>
+            <li><a href="cultura.html">Cultura</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="pie__titulo">Recursos</h2>
+          <ul class="pie__lista">
+            <li><a href="pilares.html#historia">Origen del diagrama</a></li>
+            <li><a href="pilares.html#referencias">Referencias del sitio</a></li>
+            <li><a href="cultura.html">Principios de diseño aplicados</a></li>
+          </ul>
+        </div>
+
+        <nav aria-label="Idioma del sitio">
+          <h2 class="pie__titulo">Idioma</h2>
+          <ul class="pie__lista">
+            <li><a href="cultura.html" hreflang="es" aria-current="true">Español</a></li>
+            <li><a href="../en/culture.html" hreflang="en" lang="en">English</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="pie__legal meta">
+        <p>&copy; 2026 &middot; Proyecto académico UNAD 213025</p>
+        <p>Contenido bajo licencia Creative Commons BY 4.0</p>
+        <p>Fotografías generadas con Flow (Google), 2026</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

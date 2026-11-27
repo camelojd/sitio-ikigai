@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" role="img" aria-labelledby="venn-titulo venn-desc">
+  <title id="venn-titulo">Diagrama de cuatro circulos asociado al ikigai</title>
+  <desc id="venn-desc">Cuatro circulos que se cruzan. Arriba, lo que amas. A la izquierda, en lo que eres bueno. A la derecha, lo que el mundo necesita. Abajo, por lo que te pueden pagar. En los cruces de a dos aparecen los cuatro pilares: pasion arriba a la izquierda, mision arriba a la derecha, profesion abajo a la izquierda y vocacion abajo a la derecha. En el centro, donde coinciden los cuatro, se situa el ikigai. Diagrama creado por Andres Zuzunaga en 2011 sobre el proposito y asociado al ikigai por Marc Winn en 2014.</desc>
+
+  <!-- Los cuatro ambitos. Solo contorno de 2 px, sin relleno, segun el sistema
+       de diseno: kanso, sin sombras ni degradados. -->
+  <g fill="none" stroke="#201E1D" stroke-width="2">
+    <circle cx="260" cy="160" r="152"/>
+    <circle cx="160" cy="260" r="152"/>
+    <circle cx="360" cy="260" r="152"/>
+    <circle cx="260" cy="360" r="152"/>
+  </g>
+
+  <!-- Etiquetas de los cuatro ambitos, en la zona exclusiva de cada circulo. -->
+  <g font-family="monospace" font-size="11" letter-spacing="1.5" fill="#201E1D" text-anchor="middle">
+    <text x="260" y="52">LO QUE<tspan x="260" dy="16">AMAS</tspan></text>
+    <text x="62" y="246">EN LO QUE<tspan x="62" dy="16">ERES</tspan><tspan x="62" dy="16">BUENO</tspan></text>
+    <text x="458" y="246">LO QUE EL<tspan x="458" dy="16">MUNDO</tspan><tspan x="458" dy="16">NECESITA</tspan></text>
+    <text x="260" y="446">POR LO QUE TE<tspan x="260" dy="16">PUEDEN PAGAR</tspan></text>
+  </g>
+
+  <!-- Los cuatro pilares, situados en los cruces de a dos. Cada uno lleva su
+       kanji y su nombre glosado, nunca el kanji solo. -->
+  <g text-anchor="middle" fill="#201E1D">
+    <text x="196" y="196" font-family="sans-serif" font-size="17">情熱</text>
+    <text x="196" y="215" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#D7003A">PASION</text>
+
+    <text x="324" y="196" font-family="sans-serif" font-size="17">使命</text>
+    <text x="324" y="215" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#D7003A">MISION</text>
+
+    <text x="196" y="316" font-family="sans-serif" font-size="17">職業</text>
+    <text x="196" y="335" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#D7003A">PROFESION</text>
+
+    <text x="324" y="316" font-family="sans-serif" font-size="17">天職</text>
+    <text x="324" y="335" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#D7003A">VOCACION</text>
+  </g>
+
+  <!-- Centro: coincidencia de los cuatro ambitos. -->
+  <g text-anchor="middle">
+    <text x="260" y="256" font-family="sans-serif" font-size="18" font-weight="700" fill="#201E1D">生き甲斐</text>
+    <text x="260" y="276" font-family="monospace" font-size="11" letter-spacing="2" font-weight="700" fill="#D7003A">IKIGAI</text>
+  </g>
+</svg>

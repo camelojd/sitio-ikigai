@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ikigai 生き甲斐 · Español / English</title>
+  <meta name="description" content="Sitio bilingüe sobre el ikigai. Elige el idioma en el que quieres leerlo. Bilingual site about ikigai. Choose your language.">
+
+  <!-- Esta es la página de entrada del sitio y es el valor x-default: la que
+       se muestra cuando el idioma del visitante no coincide con ninguno de
+       los dos.
+
+       No la hice con redirección automática, a propósito. Si redirigiera de
+       una, esta página nunca se vería y todo el mundo terminaría en una sola
+       de las dos versiones. El proyecto parte de que ninguno de los dos
+       idiomas es el principal, así que la persona escoge. -->
+  <link rel="alternate" hreflang="es" href="es/index.html">
+  <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Fase 4: JavaScript externo. En esta página solo se usa para destacar
+       primero el idioma que la persona probablemente quiere (el último que
+       visitó o el de su navegador). Sin JavaScript los dos botones se ven
+       como en la Fase 3. -->
+  <script src="js/main.js"></script>
+</head>
+<body>
+
+  <main class="portal" data-portal>
+
+    <p class="marca">
+      IKIGAI
+      <span class="marca__kanji kanji" lang="ja">生き甲斐</span>
+    </p>
+
+    <h1>
+      Elige un idioma
+      <span class="titular-atenuado" lang="en">Choose a language</span>
+    </h1>
+
+    <!-- Cada idioma aparece con su propio nombre y no con una bandera: una
+         bandera representa un país y no un idioma. -->
+    <nav class="portal__opciones" aria-label="Idioma del sitio">
+      <a class="boton boton--primario" href="es/index.html" hreflang="es" lang="es">Español</a>
+      <a class="boton boton--contorno" href="en/index.html" hreflang="en" lang="en">English</a>
+    </nav>
+
+    <!-- Fase 4: la sugerencia la escribe js/main.js. Queda oculta hasta entonces. -->
+    <p class="texto-secundario" data-sugerencia-idioma hidden></p>
+
+    <p class="meta texto-secundario">
+      &copy; 2026 &middot; Proyecto académico UNAD 213025
+    </p>
+
+  </main>
+
+</body>
+</html>

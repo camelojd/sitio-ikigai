@@ -1,0 +1,145 @@
+========================================================================
+SITIO WEB IKIGAI 生き甲斐
+Fase 4 - Elementos dinamicos con JavaScript - Programacion Web (213025)
+========================================================================
+
+Estudiante:  Juan David Camelo Zarate
+Codigo:      1019002139
+Grupo:       2204
+Tutor:       Nelson Guarin
+Programa:    Ingenieria Multimedia - ECBTI - UNAD
+
+------------------------------------------------------------------------
+COMO ABRIR EL SITIO
+------------------------------------------------------------------------
+
+Abrir index.html con cualquier navegador. No se necesita servidor: todas
+las rutas del proyecto son relativas, de modo que el sitio funciona
+directamente desde el disco.
+
+index.html es un portal que ofrece las dos versiones linguisticas. Desde
+ahi se entra a la version en espanol o a la version en ingles.
+
+------------------------------------------------------------------------
+ESTRUCTURA
+------------------------------------------------------------------------
+
+index.html              Portal de idioma (valor x-default del sitio)
+
+css/base.css            Variables del sistema, normalizacion, tipografia
+                        y utilidades de accesibilidad
+css/layout.css          Maquetacion: marco, encabezado, pie y bandas
+css/componentes.css     Botones, celdas, citas, escala Likert, cuadrantes
+
+js/main.js              (Fase 4) Todo el JavaScript del sitio, en un solo
+                        archivo externo
+
+images/                 Diagrama de cuatro circulos en SVG y las
+                        fotografias de las secciones
+
+es/index.html           Inicio
+es/pilares.html         Los 4 Pilares
+es/test.html            Test de Ikigai, vista de pregunta
+es/test-resultados.html Test de Ikigai, vista de resultados
+es/cultura.html         Cultura
+
+en/                     Las mismas cinco paginas en ingles:
+                        index, pillars, test, test-results, culture
+
+------------------------------------------------------------------------
+NOTAS SOBRE EL ALCANCE DE ESTA FASE
+------------------------------------------------------------------------
+
+Hasta la Fase 3 el sitio era HTML5 y CSS3 puros. La Fase 4 agrega
+JavaScript sin frameworks y sin dependencias externas (ver la seccion
+CAMBIOS DE LA FASE 4, mas abajo).
+
+El test sigue maquetado en sus dos vistas, pregunta y resultados, como
+demostracion de su estructura: no calcula resultados. Esa pantalla no
+hace parte de lo que pide la guia de la Fase 4 y no se modifico.
+
+------------------------------------------------------------------------
+ACCESIBILIDAD
+------------------------------------------------------------------------
+
+El sitio se compromete con el nivel AA de las WCAG 2.2. El detalle de
+las practicas aplicadas y de los contrastes medidos se encuentra en el
+documento de la evidencia 2 que acompana esta entrega.
+
+Resumen: enlace de salto al contenido, un unico h1 por pagina, jerarquia
+sin saltos, foco visible, areas tactiles de 56 px, atributo lang en cada
+documento y en los fragmentos en japones, independencia del color en
+todos los estados, y respeto de la preferencia de movimiento reducido.
+------------------------------------------------------------------------
+CAMBIOS DE LA FASE 3
+------------------------------------------------------------------------
+
+Auditoria con axe-core (WCAG 2.2 A/AA) y Lighthouse en las 11 paginas,
+a 375 px y 1440 px. Se corrigieron estos hallazgos:
+
+1. css/layout.css - .dos-columnas: grid-template-columns: minmax(0, 1fr).
+   Si las fotos no cargan, el navegador muestra el texto alternativo y
+   ese texto ensanchaba la columna a 568 px: el inicio (es y en) se
+   desbordaba horizontalmente en celulares de 320 a 375 px.
+
+2. es/cultura.html y en/culture.html - la envoltura de la tabla de
+   colores ahora tiene tabindex="0", role="region" y aria-labelledby,
+   para que se pueda desplazar con el teclado (regla WCAG 2.1.1).
+   css/componentes.css agrega el estilo de foco de esa envoltura.
+
+3. images/favicon.svg - icono del sitio enlazado en las 11 paginas.
+   Lighthouse registraba un error 404 en la consola al buscar el
+   favicon, lo que bajaba la puntuacion de Buenas practicas.
+
+Limitacion conocida: Lighthouse marca los enlaces hreflang porque usan
+rutas relativas. Las URL absolutas solo se pueden escribir cuando el
+sitio se publique en un dominio; mientras se abra desde el disco o desde
+Drive, las rutas relativas son las que funcionan.
+
+========================================================================
+CAMBIOS DE LA FASE 4 · ELEMENTOS DINAMICOS CON JAVASCRIPT
+========================================================================
+
+Todo el codigo esta en js/main.js, comentado. Se carga con
+<script src="../js/main.js"></script> en el <head> de las 11 paginas
+(en la portada es js/main.js). Cada funcion se activa solo si encuentra
+en la pagina el elemento que necesita.
+
+1. Menu desplegable de "Los 4 Pilares" (en las 10 paginas es/ y en/)
+   - Eventos: mouseover y mouseout (escritorio), click en el boton de la
+     flecha (celular y teclado), y teclado: Enter/Espacio abre,
+     flechas recorren, Escape cierra y devuelve el foco.
+   - El enlace "Los 4 Pilares" sigue llevando a su pagina; la flecha es
+     un boton aparte con aria-expanded.
+
+2. Slider de imagenes (es/index.html y en/index.html)
+   - setInterval cambia de escena cada 6 segundos.
+   - Navegacion manual: botones Anterior/Siguiente, numeros 01-04,
+     flechas del teclado y deslizar con el dedo.
+   - Boton Pausar/Reproducir; se pausa con el mouse o el foco encima y
+     cuando la pestana queda en segundo plano; con "reducir movimiento"
+     activado en el sistema no arranca solo.
+
+3. Mensaje de bienvenida (es/index.html y en/index.html)
+   - Manipula el DOM con textContent segun la hora del dispositivo
+     (5:00-11:59 manana, 12:00-17:59 tarde, resto noche) y el idioma de
+     la pagina (lang), y agrega el saludo japones con su lectura.
+
+4. Portada de idioma (index.html)
+   - Destaca primero el idioma que la persona probablemente quiere: el
+     ultimo que visito (localStorage) o, si no hay, el de su navegador.
+     No redirige solo.
+
+Mejora progresiva: sin JavaScript el sitio funciona como en la Fase 3.
+El menu principal sigue ahi, las 4 escenas del slider se ven apiladas y
+el saludo no aparece.
+
+Correccion de la Fase 3: en/index.html tenia el titular principal y el
+primer parrafo de "What is ikigai?" todavia en espanol. Quedaron en ingles.
+
+Pruebas (Chromium 1243 con Playwright y axe-core, en 1440, 768, 375 y
+320 px): 156 de 156 comprobaciones pasan; axe-core sin violaciones
+WCAG 2.2 A/AA ni de buenas practicas en las 11 paginas, con el menu
+abierto y cerrado. No se probo en Firefox ni en Safari.
+
+========================================================================

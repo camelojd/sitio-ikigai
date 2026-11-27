@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your result · Ikigai test</title>
+  <meta name="description" content="An indicative reading of the diagram's four overlaps based on your answers. It is not a diagnosis, nor a score for your life.">
+
+  <link rel="alternate" hreflang="es" href="../es/test-resultados.html">
+  <link rel="alternate" hreflang="en" href="test-results.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+
+  <!-- Fase 4: todo el JavaScript del sitio, en un solo archivo externo. Va en el
+       head y sin defer a propósito: lo primero que hace es poner la clase "js" en
+       <html>, y así el CSS del menú y del slider se aplica desde el primer pintado. -->
+  <script src="../js/main.js"></script>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <a class="salto-contenido" href="#contenido">Skip to main content</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+
+      <a class="marca" href="index.html">
+        IKIGAI
+        <span class="marca__kanji kanji" lang="ja">生き甲斐</span>
+      </a>
+
+      <nav class="navegacion" aria-label="Main navigation">
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="index.html">Home</a></li>
+          <!-- Fase 4: "Los 4 Pilares" ahora despliega un submenú. El enlace sigue
+               llevando a su página y el botón de al lado abre la lista; son dos
+               controles porque un mismo elemento no puede ser enlace y botón a la
+               vez. El botón y el panel solo funcionan con JavaScript (js/main.js);
+               sin él, el enlace principal sigue ahí y nada se rompe. -->
+          <li class="navegacion__item navegacion__item--submenu" data-submenu>
+            <a class="navegacion__enlace" href="pillars.html">The 4 Pillars</a>
+            <button class="navegacion__alternar" type="button" aria-expanded="false" aria-controls="submenu-pilares" hidden>
+              <span class="solo-lectores">Show or hide The 4 Pillars submenu</span>
+              <span class="navegacion__flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="submenu" id="submenu-pilares">
+              <li><a class="submenu__enlace" href="pillars.html#pilar-01"><span class="submenu__kanji kanji" lang="ja">情熱</span> Passion</a></li>
+              <li><a class="submenu__enlace" href="pillars.html#pilar-02"><span class="submenu__kanji kanji" lang="ja">使命</span> Mission</a></li>
+              <li><a class="submenu__enlace" href="pillars.html#pilar-03"><span class="submenu__kanji kanji" lang="ja">職業</span> Profession</a></li>
+              <li><a class="submenu__enlace" href="pillars.html#pilar-04"><span class="submenu__kanji kanji" lang="ja">天職</span> Vocation</a></li>
+              <li><a class="submenu__enlace submenu__enlace--aparte" href="pillars.html#historia">History of the term</a></li>
+            </ul>
+          </li>
+          <li><a class="navegacion__enlace" href="test.html" aria-current="page">Ikigai Test</a></li>
+          <li><a class="navegacion__enlace" href="culture.html">Culture</a></li>
+        </ul>
+      </nav>
+
+      <nav class="idiomas" aria-label="Language">
+        <a href="../es/test-resultados.html" hreflang="es" lang="es">
+          ES<span class="solo-lectores"> (Español)</span>
+        </a>
+        <span class="idiomas__separador" aria-hidden="true">|</span>
+        <span class="idiomas__activo" aria-current="true">
+          <span class="solo-lectores">Current language: </span>EN
+        </span>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <div class="cabecera-pagina">
+      <div class="contenedor">
+
+        <nav class="migas" aria-label="Breadcrumb">
+          <ol class="migas__lista">
+            <li><a href="index.html">Home</a></li>
+            <li class="migas__separador" aria-hidden="true">/</li>
+            <li><a href="test.html">Ikigai Test</a></li>
+            <li class="migas__separador" aria-hidden="true">/</li>
+            <li><span aria-current="page">Result</span></li>
+          </ol>
+        </nav>
+
+        <h1 class="cabecera-pagina__titulo">Tu resultado</h1>
+
+        <p class="meta nota-alcance" id="nota-alcance">
+          Static view demonstrating the structure. The figures shown are those of the Phase 1 wireframe, and the download and share buttons become active in a later phase.
+        </p>
+
+      </div>
+    </div>
+
+
+    <!-- ==================================================================
+         RESULTADO
+         La lectura a la izquierda y los cuatro cuadrantes a la derecha.
+         ================================================================== -->
+    <section class="banda banda--con-regla" aria-labelledby="titulo-resultado">
+      <div class="contenedor resultado">
+
+        <!-- Columna izquierda: la lectura del resultado -->
+        <div>
+          <p class="etiqueta">Result</p>
+
+          <h2 class="resultado__titular" id="titulo-resultado">
+            Your dominant overlap is profession<br>
+            <span class="titular-atenuado">and the lowest, vocation</span>
+          </h2>
+
+          <p>You clearly recognise what you are competent at and what also has market value. What comes out weakest is the link between that craft and a need you recognise as your own, which is the overlap the diagram calls vocation.</p>
+          <p>This is a reading of your own answers, not a diagnosis. The diagram is an instrument for thinking about a career, not a measure of a life's meaning: in Japanese usage, ikigai does not depend on the four overlaps being balanced.</p>
+
+          <div class="resultado__acciones">
+            <button class="boton boton--primario" type="button" aria-describedby="nota-alcance">Download PDF</button>
+            <button class="boton boton--contorno" type="button" aria-describedby="nota-alcance">Share</button>
+            <a class="boton boton--contorno" href="test.html">Retake</a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: los cuatro pilares.
+             Cada cuadrante va con el mismo rojo, más o menos intenso según el
+             porcentaje, y nunca con cuatro colores distintos. Así mantengo el
+             sistema de un solo color y el gráfico le sirve también a quien
+             tiene dificultad para distinguir colores, porque lo que cambia es la
+             intensidad y no el tono. Además cada cuadrante lleva su porcentaje
+             escrito, así que el dato no depende del color.
+             La variable --tinte lleva el valor entre 0 y 1. -->
+        <div>
+          <h2 class="solo-lectores" id="titulo-cuadrantes">Distribution by pillar</h2>
+          <ul class="cuadrantes" aria-labelledby="titulo-cuadrantes">
+
+            <li class="cuadrante tinte-82">
+              <p>
+                <span class="cuadrante__kanji kanji" lang="ja">情熱</span>
+                <span class="cuadrante__nombre">Passion</span>
+              </p>
+              <p class="cuadrante__cifra">82<span aria-hidden="true">%</span><span class="solo-lectores"> percent</span></p>
+            </li>
+
+            <li class="cuadrante tinte-54">
+              <p>
+                <span class="cuadrante__kanji kanji" lang="ja">使命</span>
+                <span class="cuadrante__nombre">Mission</span>
+              </p>
+              <p class="cuadrante__cifra">54<span aria-hidden="true">%</span><span class="solo-lectores"> percent</span></p>
+            </li>
+
+            <li class="cuadrante tinte-91">
+              <p>
+                <span class="cuadrante__kanji kanji" lang="ja">職業</span>
+                <span class="cuadrante__nombre">Profession</span>
+              </p>
+              <p class="cuadrante__cifra">91<span aria-hidden="true">%</span><span class="solo-lectores"> percent</span></p>
+            </li>
+
+            <li class="cuadrante tinte-37">
+              <p>
+                <span class="cuadrante__kanji kanji" lang="ja">天職</span>
+                <span class="cuadrante__nombre">Vocation</span>
+              </p>
+              <p class="cuadrante__cifra">37<span aria-hidden="true">%</span><span class="solo-lectores"> percent</span></p>
+            </li>
+
+          </ul>
+
+          <!-- Franja de recomendación -->
+          <aside class="recomendacion" aria-labelledby="titulo-recomendacion">
+            <h2 id="titulo-recomendacion" class="meta">Recomendación</h2>
+            <p class="espacio-arriba-16">Before rethinking an entire craft it is worth starting small, which is exactly what Mogi proposes as the first pillar of the everyday experience of ikigai. A minor, sustained activity says more than a career decision taken all at once (Mogi, 2017).</p>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+
+      <div class="pie__columnas">
+
+        <div>
+          <p class="marca">IKIGAI <span class="marca__kanji kanji" lang="ja">生き甲斐</span></p>
+          <p>A bilingual site about ikigai, attentive to the difference between its Japanese meaning and its Western adaptation.</p>
+        </div>
+
+        <nav aria-label="Site pages">
+          <h2 class="pie__titulo">Site</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pillars.html">The 4 Pillars</a></li>
+            <li><a href="test.html">Ikigai Test</a></li>
+            <li><a href="culture.html">Culture</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="pie__titulo">Resources</h2>
+          <ul class="pie__lista">
+            <li><a href="pillars.html#historia">Origin of the diagram</a></li>
+            <li><a href="pillars.html#referencias">Site references</a></li>
+            <li><a href="culture.html">Design principles applied</a></li>
+          </ul>
+        </div>
+
+        <nav aria-label="Site language">
+          <h2 class="pie__titulo">Language</h2>
+          <ul class="pie__lista">
+            <li><a href="../es/test-resultados.html" hreflang="es" lang="es">Español</a></li>
+            <li><a href="test-results.html" hreflang="en" aria-current="true">English</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="pie__legal meta">
+        <p>&copy; 2026 &middot; Academic project, UNAD 213025</p>
+        <p>Content licensed under Creative Commons BY 4.0</p>
+        <p>Photographs generated with Flow (Google), 2026</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

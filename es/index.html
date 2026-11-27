@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ikigai 生き甲斐 · El sentido japonés y su versión occidental</title>
+  <meta name="description" content="Qué significa ikigai en Japón, en qué se diferencia del diagrama de cuatro círculos que se popularizó en Occidente, y de dónde salió realmente ese diagrama.">
+
+  <!-- Cada página dice cuál es su equivalente en el otro idioma, y lo hago en
+       las dos direcciones porque si el enlace no es recíproco los buscadores
+       no lo tienen en cuenta. El x-default apunta a la página de entrada, que
+       es la que se muestra cuando el idioma del visitante no es ninguno de
+       los dos. -->
+  <link rel="alternate" hreflang="es" href="index.html">
+  <link rel="alternate" hreflang="en" href="../en/index.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+
+  <!-- Fase 4: todo el JavaScript del sitio, en un solo archivo externo. Va en el
+       head y sin defer a propósito: lo primero que hace es poner la clase "js" en
+       <html>, y así el CSS del menú y del slider se aplica desde el primer pintado. -->
+  <script src="../js/main.js"></script>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- Esto es lo primero que recibe el foco en la página. Quien navega con
+       teclado se encuentra el mismo menú en las once páginas, y sin este
+       enlace le tocaría pasar por las cuatro opciones cada vez antes de
+       llegar al contenido. -->
+  <a class="salto-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- ====================================================================
+       ENCABEZADO
+       88 px de alto y se queda fijo al bajar por la página, para que el menú
+       y el selector de idioma estén siempre a un clic, sin tener que subir.
+       ==================================================================== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+
+      <a class="marca" href="index.html">
+        IKIGAI
+        <span class="marca__kanji kanji" lang="ja">生き甲斐</span>
+      </a>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="index.html" aria-current="page">Inicio</a></li>
+          <!-- Fase 4: "Los 4 Pilares" ahora despliega un submenú. El enlace sigue
+               llevando a su página y el botón de al lado abre la lista; son dos
+               controles porque un mismo elemento no puede ser enlace y botón a la
+               vez. El botón y el panel solo funcionan con JavaScript (js/main.js);
+               sin él, el enlace principal sigue ahí y nada se rompe. -->
+          <li class="navegacion__item navegacion__item--submenu" data-submenu>
+            <a class="navegacion__enlace" href="pilares.html">Los 4 Pilares</a>
+            <button class="navegacion__alternar" type="button" aria-expanded="false" aria-controls="submenu-pilares" hidden>
+              <span class="solo-lectores">Mostrar u ocultar el submenú de Los 4 Pilares</span>
+              <span class="navegacion__flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="submenu" id="submenu-pilares">
+              <li><a class="submenu__enlace" href="pilares.html#pilar-01"><span class="submenu__kanji kanji" lang="ja">情熱</span> Pasión</a></li>
+              <li><a class="submenu__enlace" href="pilares.html#pilar-02"><span class="submenu__kanji kanji" lang="ja">使命</span> Misión</a></li>
+              <li><a class="submenu__enlace" href="pilares.html#pilar-03"><span class="submenu__kanji kanji" lang="ja">職業</span> Profesión</a></li>
+              <li><a class="submenu__enlace" href="pilares.html#pilar-04"><span class="submenu__kanji kanji" lang="ja">天職</span> Vocación</a></li>
+              <li><a class="submenu__enlace submenu__enlace--aparte" href="pilares.html#historia">Historia del término</a></li>
+            </ul>
+          </li>
+          <li><a class="navegacion__enlace" href="test.html">Test de Ikigai</a></li>
+          <li><a class="navegacion__enlace" href="cultura.html">Cultura</a></li>
+        </ul>
+      </nav>
+
+      <!-- El selector dice el nombre del idioma y no usa banderas: una bandera
+           representa un país y no un idioma. El español no es solo de España,
+           y ponerle esa bandera dejaría por fuera a la mayoría de los que lo
+           hablamos. Además el enlace lleva a la misma página en el otro idioma
+           y no a la portada, para que cambiar de idioma no le haga perder a uno
+           por dónde iba. -->
+      <nav class="idiomas" aria-label="Idioma">
+        <span class="idiomas__activo" aria-current="true">
+          <span class="solo-lectores">Idioma actual: </span>ES
+        </span>
+        <span class="idiomas__separador" aria-hidden="true">|</span>
+        <a href="../en/index.html" hreflang="en" lang="en">
+          EN<span class="solo-lectores"> (English)</span>
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ==================================================================
+         BANDA 1 · PORTADA
+         720 px en dos columnas de 840 y 600. Los 120 px de espacio de la
+         izquierda son parte del diseño y no relleno: en el boceto ese vacío
+         está medido igual que el titular. Es el principio ma 間.
+         ================================================================== -->
+    <section class="hero marco" aria-labelledby="titulo-principal">
+
+      <div class="hero__texto">
+
+        <!-- Fase 4: mensaje de bienvenida. Nace oculto (hidden) y vacío; js/main.js
+             lo llena según la hora del dispositivo y lo muestra. Sin JavaScript
+             simplemente no aparece, y la portada se ve exactamente igual que en
+             la Fase 3. -->
+        <p class="saludo" data-saludo hidden>
+          <strong class="saludo__texto"></strong>
+          <span class="saludo__japones" lang="ja"></span>
+          <span class="saludo__lectura" aria-hidden="true"></span>
+          <span class="saludo__pregunta"></span>
+        </p>
+
+        <p class="etiqueta">Japón / Filosofía de vida</p>
+
+        <h1 class="hero__titular" id="titulo-principal">
+          El ikigai no es<br>
+          el diagrama<br>
+          <span class="titular-atenuado">que te mostraron</span>
+        </h1>
+
+        <p class="medida-corta">
+          En japonés, ikigai nombra aquello que hace que la vida valga la pena
+          vivirse. No exige éxito profesional ni ingresos, y suele residir en
+          actividades cotidianas y modestas. El diagrama de cuatro círculos que
+          hoy se identifica con el término en todo el mundo tiene otro origen.
+        </p>
+
+        <p class="hero__acciones">
+          <a class="boton boton--primario" href="test.html">Hacer el test</a>
+          <a class="boton boton--contorno" href="pilares.html">Conocer los 4 pilares</a>
+        </p>
+      </div>
+
+      <figure class="hero__imagen figura">
+        <img src="../images/hero.webp" width="600" height="716"
+             alt="Un carpintero mayor, con gafas y saco de lana, talla con un formón una pequeña caja de madera sobre un banco cubierto de virutas. Detrás cuelga un panel lleno de herramientas y la luz entra por una ventana a su izquierda.">
+      </figure>
+
+    </section>
+
+
+    <!-- ==================================================================
+         BANDA 2 · ¿QUÉ ES EL IKIGAI?
+         Texto a la izquierda e imagen a la derecha, sin tarjetas ni sombras.
+         Acá va el enlace a la historia del término, que es donde explico de
+         dónde salió de verdad el diagrama de los cuatro círculos.
+         ================================================================== -->
+    <section class="banda banda--con-regla" aria-labelledby="titulo-que-es">
+      <div class="contenedor dos-columnas">
+
+        <div class="dos-columnas__texto">
+          <h2 id="titulo-que-es">¿Qué es el ikigai?</h2>
+          <p>
+            El término se compone de <span class="kanji" lang="ja">生き</span>
+            <i>iki</i>, vida o estar vivo, y <span class="kanji" lang="ja">甲斐</span>
+            <i>gai</i>, valor o mérito. La psiquiatra japonesa Mieko Kamiya, autora
+            del estudio de referencia sobre el concepto, distingue dos dimensiones:
+            la fuente del ikigai, que puede ser una persona, una tarea o un oficio,
+            y el sentimiento de ikigai, que es la percepción de que la vida vale la
+            pena. Perder una fuente no significa perder la capacidad de reconstruir
+            ese sentimiento en torno a otra (Kamiya, 1966).
+          </p>
+          <p>
+            <a class="enlace-acento" href="pilares.html#historia">Leer la historia del término</a>
+          </p>
+        </div>
+
+        <figure class="figura">
+          <img src="../images/que-es-ikigai.webp" width="544" height="300"
+               alt="Un hombre barre la acera frente a la puerta de su tienda, a primera hora, en una calle residencial de casas bajas todavía vacía.">
+        </figure>
+
+      </div>
+    </section>
+
+
+    <!-- ==================================================================
+         BANDA 3 · LOS 4 PILARES
+         Cuatro celdas separadas por filetes de 2 px. El enlace cubre toda la
+         celda y no solo el título: en el celular es incómodo atinarle a una
+         línea de texto, y así toda la celda sirve.
+         ================================================================== -->
+    <section class="banda" aria-labelledby="titulo-pilares">
+      <div class="contenedor">
+        <div class="pilares-cabecera">
+          <h2 id="titulo-pilares">Los cuatro pilares del diagrama</h2>
+          <p><a class="enlace-acento" href="pilares.html">Ver todo</a></p>
+        </div>
+      </div>
+
+      <ul class="pilares-fila marco">
+
+        <li>
+          <article>
+            <a class="celda-pilar" href="pilares.html#pilar-01">
+              <span class="celda-pilar__numero">01</span>
+              <span class="celda-pilar__kanji kanji" lang="ja">情熱</span>
+              <h3 class="celda-pilar__titulo">Pasión</h3>
+              <span class="celda-pilar__texto">
+                Cruce entre lo que amas y aquello en lo que eres bueno. Es el
+                territorio de la actividad que sostienes sin que nadie te la pida.
+              </span>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a class="celda-pilar" href="pilares.html#pilar-02">
+              <span class="celda-pilar__numero">02</span>
+              <span class="celda-pilar__kanji kanji" lang="ja">使命</span>
+              <h3 class="celda-pilar__titulo">Misión</h3>
+              <span class="celda-pilar__texto">
+                Cruce entre lo que amas y lo que el mundo necesita. Aquí el
+                entusiasmo personal se encuentra con una carencia ajena.
+              </span>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a class="celda-pilar" href="pilares.html#pilar-03">
+              <span class="celda-pilar__numero">03</span>
+              <span class="celda-pilar__kanji kanji" lang="ja">職業</span>
+              <h3 class="celda-pilar__titulo">Profesión</h3>
+              <span class="celda-pilar__texto">
+                Cruce entre aquello en lo que eres bueno y aquello por lo que te
+                pueden pagar. Es la competencia que el mercado reconoce.
+              </span>
+            </a>
+          </article>
+        </li>
+
+        <li>
+          <article>
+            <a class="celda-pilar" href="pilares.html#pilar-04">
+              <span class="celda-pilar__numero">04</span>
+              <span class="celda-pilar__kanji kanji" lang="ja">天職</span>
+              <h3 class="celda-pilar__titulo">Vocación</h3>
+              <span class="celda-pilar__texto">
+                Cruce entre lo que el mundo necesita y aquello por lo que te pueden
+                pagar. El oficio que responde a una necesidad y sostiene una vida.
+              </span>
+            </a>
+          </article>
+        </li>
+
+      </ul>
+    </section>
+
+
+    <!-- ==================================================================
+         BANDA 3B · SLIDER DE LOS CUATRO PILARES (Fase 4)
+         Cuatro escenas, una por pilar, con las mismas fotos y los mismos
+         textos alternativos de la página de pilares. Sin JavaScript se ven las
+         cuatro una debajo de otra y todo el contenido sigue disponible; con
+         JavaScript (js/main.js) se muestra una a la vez, avanza sola cada seis
+         segundos y se puede pausar o recorrer con los botones y las flechas
+         del teclado. Los botones los crea el script, no están en este HTML.
+         ================================================================== -->
+    <section class="banda banda--con-regla" aria-labelledby="titulo-recorrido">
+      <div class="contenedor">
+
+        <div class="slider-cabecera">
+          <h2 id="titulo-recorrido">Los pilares en cuatro escenas</h2>
+          <p class="medida-media texto-secundario">
+            Una fotografía por pilar. El recorrido avanza solo cada seis segundos;
+            puedes pausarlo o moverte con los botones y las flechas del teclado.
+          </p>
+        </div>
+
+        <div class="slider" data-slider data-intervalo="6000" role="region"
+             aria-roledescription="carrusel" aria-label="Los cuatro pilares en imágenes">
+          <div class="slider__vista" aria-live="off">
+
+            <div class="diapositiva" role="group" aria-roledescription="diapositiva" aria-label="1 de 4">
+              <figure class="diapositiva__imagen figura">
+                <img src="../images/pilar-01-pasion.webp" width="600" height="396"
+                     alt="Una mujer joven toca la guitarra acústica sentada frente a un atril con partituras, en una habitación con libros apilados, una segunda guitarra apoyada en la pared y luz de ventana.">
+              </figure>
+              <div class="diapositiva__texto">
+                <p class="etiqueta">Pilar 01 &middot; <span class="kanji" lang="ja">情熱</span> &middot; Pasión</p>
+                <h3 class="diapositiva__titulo">Lo que amas y aquello en lo que eres bueno</h3>
+                <p>La actividad que sostienes aunque nadie te la encargue y que además haces razonablemente bien.</p>
+                <p><a class="enlace-acento" href="pilares.html#pilar-01">Leer sobre la pasión</a></p>
+              </div>
+            </div>
+
+            <div class="diapositiva" role="group" aria-roledescription="diapositiva" aria-label="2 de 4">
+              <figure class="diapositiva__imagen figura">
+                <img src="../images/pilar-02-mision.webp" width="600" height="396"
+                     alt="Una mujer mayor y una joven se pasan una planta por encima de un bancal de madera en un huerto comunitario entre edificios de ladrillo. Detrás, otras dos personas trabajan entre las hortalizas.">
+              </figure>
+              <div class="diapositiva__texto">
+                <p class="etiqueta">Pilar 02 &middot; <span class="kanji" lang="ja">使命</span> &middot; Misión</p>
+                <h3 class="diapositiva__titulo">Lo que amas y lo que el mundo necesita</h3>
+                <p>El entusiasmo propio frente a una carencia ajena: aquello que harías por convicción y que a alguien le hace falta.</p>
+                <p><a class="enlace-acento" href="pilares.html#pilar-02">Leer sobre la misión</a></p>
+              </div>
+            </div>
+
+            <div class="diapositiva" role="group" aria-roledescription="diapositiva" aria-label="3 de 4">
+              <figure class="diapositiva__imagen figura">
+                <img src="../images/pilar-03-profesion.webp" width="600" height="396"
+                     alt="Un cocinero con pañuelo en la cabeza y delantal trabaja frente a los fogones de una cocina estrecha, rodeado de cazos colgados, frascos y ollas. Detrás, un segundo cocinero atiende otra zona.">
+              </figure>
+              <div class="diapositiva__texto">
+                <p class="etiqueta">Pilar 03 &middot; <span class="kanji" lang="ja">職業</span> &middot; Profesión</p>
+                <h3 class="diapositiva__titulo">Aquello en lo que eres bueno y por lo que te pueden pagar</h3>
+                <p>La competencia que el mercado reconoce y remunera, el cruce más fácil de verificar.</p>
+                <p><a class="enlace-acento" href="pilares.html#pilar-03">Leer sobre la profesión</a></p>
+              </div>
+            </div>
+
+            <div class="diapositiva" role="group" aria-roledescription="diapositiva" aria-label="4 de 4">
+              <figure class="diapositiva__imagen figura">
+                <img src="../images/pilar-04-vocacion.webp" width="600" height="396"
+                     alt="Una maestra se inclina sobre el pupitre de un niño para señalarle algo en su cuaderno mientras él escribe con un lápiz. Los demás pupitres del aula quedan desenfocados.">
+              </figure>
+              <div class="diapositiva__texto">
+                <p class="etiqueta">Pilar 04 &middot; <span class="kanji" lang="ja">天職</span> &middot; Vocación</p>
+                <h3 class="diapositiva__titulo">Lo que el mundo necesita y por lo que te pueden pagar</h3>
+                <p>El oficio que responde a una necesidad y sostiene una vida.</p>
+                <p><a class="enlace-acento" href="pilares.html#pilar-04">Leer sobre la vocación</a></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================================================================
+         BANDA 4 · BANDA ROJA
+         Es el único bloque de color fuerte de la portada, y por eso se lleva
+         toda la atención sin que tenga que agregarle nada. Si hubiera tres
+         bloques así, ninguno resaltaría.
+         ================================================================== -->
+    <section class="banda banda-acento" aria-label="Cita destacada">
+      <div class="contenedor">
+        <figure>
+          <blockquote class="banda-poster__cita">
+            <p>El éxito no es una condición necesaria para tener ikigai.
+            Está al alcance de todos nosotros.</p>
+          </blockquote>
+          <figcaption class="meta banda-poster__autor">
+            Ken Mogi (2017) &middot; Traducción propia
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- ==================================================================
+         BANDA 5 · INVITACIÓN AL TEST
+         El botón dice cuántas preguntas son antes de entrar. Prefiero que la
+         persona decida sabiendo cuánto le va a tomar y no que lo deje a la
+         mitad.
+         ================================================================== -->
+    <section class="banda" aria-label="Invitación al test de ikigai">
+      <div class="contenedor llamado">
+        <p class="medida-media">
+          El diagrama occidental no sirve para diagnosticar una vida, pero sí
+          funciona como instrumento de reflexión sobre una trayectoria. Estas doce
+          preguntas se quedan en tu dispositivo.
+        </p>
+        <a class="boton boton--primario" href="test.html">Empezar el test &middot; 12 preguntas</a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ====================================================================
+       PIE DE PÁGINA
+       Cuatro columnas y una franja legal separada por un filete. Repito acá
+       el menú y el selector de idioma porque quien llega al final de una
+       página larga no debería tener que devolverse hasta arriba para seguir
+       navegando.
+       ==================================================================== -->
+  <footer class="pie">
+    <div class="contenedor">
+
+      <div class="pie__columnas">
+
+        <div>
+          <p class="marca">IKIGAI <span class="marca__kanji kanji" lang="ja">生き甲斐</span></p>
+          <p>
+            Sitio divulgativo bilingüe sobre el ikigai, con atención a la
+            diferencia entre su sentido japonés y su adaptación occidental.
+          </p>
+        </div>
+
+        <nav aria-label="Páginas del sitio">
+          <h2 class="pie__titulo">Sitio</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="pilares.html">Los 4 Pilares</a></li>
+            <li><a href="test.html">Test de Ikigai</a></li>
+            <li><a href="cultura.html">Cultura</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="pie__titulo">Recursos</h2>
+          <ul class="pie__lista">
+            <li><a href="pilares.html#historia">Origen del diagrama</a></li>
+            <li><a href="pilares.html#referencias">Referencias del sitio</a></li>
+            <li><a href="cultura.html">Principios de diseño aplicados</a></li>
+          </ul>
+        </div>
+
+        <nav aria-label="Idioma del sitio">
+          <h2 class="pie__titulo">Idioma</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html" hreflang="es" aria-current="true">Español</a></li>
+            <li><a href="../en/index.html" hreflang="en" lang="en">English</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="pie__legal meta">
+        <p>&copy; 2026 &middot; Proyecto académico UNAD 213025</p>
+        <p>Contenido bajo licencia Creative Commons BY 4.0</p>
+        <p>Fotografías generadas con Flow (Google), 2026</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ikigai test · Twelve questions on the four overlaps</title>
+  <meta name="description" content="Twelve questions to see which of the diagram's four overlaps weighs most in your current situation. No sign-up, and nothing is sent to any server.">
+
+  <link rel="alternate" hreflang="es" href="../es/test.html">
+  <link rel="alternate" hreflang="en" href="test.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+
+  <!-- Fase 4: todo el JavaScript del sitio, en un solo archivo externo. Va en el
+       head y sin defer a propósito: lo primero que hace es poner la clase "js" en
+       <html>, y así el CSS del menú y del slider se aplica desde el primer pintado. -->
+  <script src="../js/main.js"></script>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <a class="salto-contenido" href="#contenido">Skip to main content</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+
+      <a class="marca" href="index.html">
+        IKIGAI
+        <span class="marca__kanji kanji" lang="ja">生き甲斐</span>
+      </a>
+
+      <nav class="navegacion" aria-label="Main navigation">
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="index.html">Home</a></li>
+          <!-- Fase 4: "Los 4 Pilares" ahora despliega un submenú. El enlace sigue
+               llevando a su página y el botón de al lado abre la lista; son dos
+               controles porque un mismo elemento no puede ser enlace y botón a la
+               vez. El botón y el panel solo funcionan con JavaScript (js/main.js);
+               sin él, el enlace principal sigue ahí y nada se rompe. -->
+          <li class="navegacion__item navegacion__item--submenu" data-submenu>
+            <a class="navegacion__enlace" href="pillars.html">The 4 Pillars</a>
+            <button class="navegacion__alternar" type="button" aria-expanded="false" aria-controls="submenu-pilares" hidden>
+              <span class="solo-lectores">Show or hide The 4 Pillars submenu</span>
+              <span class="navegacion__flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="submenu" id="submenu-pilares">
+              <li><a class="submenu__enlace" href="pillars.html#pilar-01"><span class="submenu__kanji kanji" lang="ja">情熱</span> Passion</a></li>
+              <li><a class="submenu__enlace" href="pillars.html#pilar-02"><span class="submenu__kanji kanji" lang="ja">使命</span> Mission</a></li>
+              <li><a class="submenu__enlace" href="pillars.html#pilar-03"><span class="submenu__kanji kanji" lang="ja">職業</span> Profession</a></li>
+              <li><a class="submenu__enlace" href="pillars.html#pilar-04"><span class="submenu__kanji kanji" lang="ja">天職</span> Vocation</a></li>
+              <li><a class="submenu__enlace submenu__enlace--aparte" href="pillars.html#historia">History of the term</a></li>
+            </ul>
+          </li>
+          <li><a class="navegacion__enlace" href="test.html" aria-current="page">Ikigai Test</a></li>
+          <li><a class="navegacion__enlace" href="culture.html">Culture</a></li>
+        </ul>
+      </nav>
+
+      <nav class="idiomas" aria-label="Language">
+        <a href="../es/test.html" hreflang="es" lang="es">
+          ES<span class="solo-lectores"> (Español)</span>
+        </a>
+        <span class="idiomas__separador" aria-hidden="true">|</span>
+        <span class="idiomas__activo" aria-current="true">
+          <span class="solo-lectores">Current language: </span>EN
+        </span>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ==================================================================
+         CABECERA DE PÁGINA
+         Digo de entrada cuántas preguntas son, cuánto se demora y que no hay
+         que registrarse. Uno decide mejor sabiendo en qué se está metiendo,
+         y así menos gente abandona a mitad de camino.
+         ================================================================== -->
+    <div class="cabecera-pagina">
+      <div class="contenedor">
+
+        <nav class="migas" aria-label="Breadcrumb">
+          <ol class="migas__lista">
+            <li><a href="index.html">Home</a></li>
+            <li class="migas__separador" aria-hidden="true">/</li>
+            <li><span aria-current="page">Ikigai Test</span></li>
+          </ol>
+        </nav>
+
+        <h1 class="cabecera-pagina__titulo">Test de ikigai</h1>
+
+        <ul class="metadatos-test meta">
+          <li>12 questions</li>
+          <li>5 minutes</li>
+          <li>No sign-up</li>
+        </ul>
+
+        <p class="cabecera-pagina__bajada medida-media">Your answers stay on your device. Nothing is sent to a server, nothing is stored, and no sign-up is needed to answer.</p>
+
+        <!-- Aviso de una vez el alcance, en vez de que alguien lo descubra dando
+             clic. En esta fase el sitio es solo HTML y CSS, así que el test no
+             puede calcular nada: entrego sus dos vistas maquetadas, que es lo que
+             pide la evidencia de estructura de la actividad. -->
+        <p class="meta nota-alcance">
+          Static view demonstrating the structure. The interactive behaviour of the test belongs to a later phase.
+        </p>
+
+      </div>
+    </div>
+
+
+    <!-- ==================================================================
+         BARRA DE PROGRESO
+         Se queda fija debajo del encabezado. El avance va escrito en número
+         al lado de la barra porque a ojo es difícil calcular cuánto lleva, y
+         si alguien no distingue el rojo del gris, la barra sola no le dice
+         nada.
+         ================================================================== -->
+    <div class="progreso">
+      <div class="contenedor progreso__interior">
+        <div class="progreso__riel"
+             role="progressbar"
+             aria-valuenow="3"
+             aria-valuemin="0"
+             aria-valuemax="12"
+             aria-valuetext="Question 3 of 12"
+             aria-label="Test progress">
+          <div class="progreso__relleno progreso__relleno--03"></div>
+        </div>
+        <p class="progreso__contador">
+          03 / 12<span class="solo-lectores"> questions answered</span>
+        </p>
+      </div>
+    </div>
+
+
+    <!-- ==================================================================
+         PREGUNTA
+         Usé los botones de radio del navegador en vez de dibujar circulitos
+         con divs. El radio nativo ya trae todo: se agrupa solo, se recorre
+         con las flechas del teclado y funciona con el modo de alto contraste.
+         Si lo dibujo yo, me toca rehacer todo eso con ARIA y JavaScript, y
+         acá no hay JavaScript. No los metí en un formulario porque en esta
+         fase no hay a dónde enviarlos, pero siguen siendo controles reales.
+         Cada fila tiene su número del 1 al 5 a la vista, así que la opción
+         elegida nunca depende solo del color.
+         ================================================================== -->
+    <section class="banda" aria-labelledby="enunciado">
+      <div class="contenedor medida-larga">
+
+        <p class="etiqueta">
+          Question 03 &middot; Block <span class="kanji" lang="ja">情熱</span> / Passion
+        </p>
+
+        <fieldset class="escala">
+          <legend class="escala__leyenda">
+            <h2 class="pregunta__enunciado" id="enunciado">How often do you spend time on an activity simply because you enjoy doing it?</h2>
+          </legend>
+
+          <ul>
+            <li class="escala__opcion">
+              <label class="escala__etiqueta">
+                <input class="escala__radio" type="radio" name="pregunta-03" value="1">
+                <span class="escala__numero">1</span>
+                <span>Never</span>
+              </label>
+            </li>
+            <li class="escala__opcion">
+              <label class="escala__etiqueta">
+                <input class="escala__radio" type="radio" name="pregunta-03" value="2">
+                <span class="escala__numero">2</span>
+                <span>Rarely</span>
+              </label>
+            </li>
+            <li class="escala__opcion">
+              <label class="escala__etiqueta">
+                <input class="escala__radio" type="radio" name="pregunta-03" value="3" checked>
+                <span class="escala__numero">3</span>
+                <span>Sometimes</span>
+              </label>
+            </li>
+            <li class="escala__opcion">
+              <label class="escala__etiqueta">
+                <input class="escala__radio" type="radio" name="pregunta-03" value="4">
+                <span class="escala__numero">4</span>
+                <span>Often</span>
+              </label>
+            </li>
+            <li class="escala__opcion">
+              <label class="escala__etiqueta">
+                <input class="escala__radio" type="radio" name="pregunta-03" value="5">
+                <span class="escala__numero">5</span>
+                <span>Always</span>
+              </label>
+            </li>
+          </ul>
+        </fieldset>
+
+        <nav class="pregunta__acciones" aria-label="Test navigation">
+          <a class="boton boton--contorno" href="test.html">Previous</a>
+          <a class="boton boton--primario" href="test-results.html">Next</a>
+        </nav>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+
+      <div class="pie__columnas">
+
+        <div>
+          <p class="marca">IKIGAI <span class="marca__kanji kanji" lang="ja">生き甲斐</span></p>
+          <p>A bilingual site about ikigai, attentive to the difference between its Japanese meaning and its Western adaptation.</p>
+        </div>
+
+        <nav aria-label="Site pages">
+          <h2 class="pie__titulo">Site</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pillars.html">The 4 Pillars</a></li>
+            <li><a href="test.html">Ikigai Test</a></li>
+            <li><a href="culture.html">Culture</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="pie__titulo">Resources</h2>
+          <ul class="pie__lista">
+            <li><a href="pillars.html#historia">Origin of the diagram</a></li>
+            <li><a href="pillars.html#referencias">Site references</a></li>
+            <li><a href="culture.html">Design principles applied</a></li>
+          </ul>
+        </div>
+
+        <nav aria-label="Site language">
+          <h2 class="pie__titulo">Language</h2>
+          <ul class="pie__lista">
+            <li><a href="../es/test.html" hreflang="es" lang="es">Español</a></li>
+            <li><a href="test.html" hreflang="en" aria-current="true">English</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="pie__legal meta">
+        <p>&copy; 2026 &middot; Academic project, UNAD 213025</p>
+        <p>Content licensed under Creative Commons BY 4.0</p>
+        <p>Photographs generated with Flow (Google), 2026</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

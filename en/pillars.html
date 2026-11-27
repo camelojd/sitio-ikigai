@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 4 pillars of the ikigai diagram · Origin and meaning</title>
+  <meta name="description" content="Passion, mission, profession and vocation explained one by one, tracing the four-circle diagram from Zuzunaga in 2011 to Winn in 2014.">
+
+  <link rel="alternate" hreflang="es" href="../es/pilares.html">
+  <link rel="alternate" hreflang="en" href="pillars.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+
+  <!-- Fase 4: todo el JavaScript del sitio, en un solo archivo externo. Va en el
+       head y sin defer a propósito: lo primero que hace es poner la clase "js" en
+       <html>, y así el CSS del menú y del slider se aplica desde el primer pintado. -->
+  <script src="../js/main.js"></script>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <a class="salto-contenido" href="#contenido">Skip to main content</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+
+      <a class="marca" href="index.html">
+        IKIGAI
+        <span class="marca__kanji kanji" lang="ja">生き甲斐</span>
+      </a>
+
+      <nav class="navegacion" aria-label="Main navigation">
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="index.html">Home</a></li>
+          <!-- Fase 4: "Los 4 Pilares" ahora despliega un submenú. El enlace sigue
+               llevando a su página y el botón de al lado abre la lista; son dos
+               controles porque un mismo elemento no puede ser enlace y botón a la
+               vez. El botón y el panel solo funcionan con JavaScript (js/main.js);
+               sin él, el enlace principal sigue ahí y nada se rompe. -->
+          <li class="navegacion__item navegacion__item--submenu" data-submenu>
+            <a class="navegacion__enlace" href="pillars.html" aria-current="page">The 4 Pillars</a>
+            <button class="navegacion__alternar" type="button" aria-expanded="false" aria-controls="submenu-pilares" hidden>
+              <span class="solo-lectores">Show or hide The 4 Pillars submenu</span>
+              <span class="navegacion__flecha" aria-hidden="true"></span>
+            </button>
+            <ul class="submenu" id="submenu-pilares">
+              <li><a class="submenu__enlace" href="pillars.html#pilar-01"><span class="submenu__kanji kanji" lang="ja">情熱</span> Passion</a></li>
+              <li><a class="submenu__enlace" href="pillars.html#pilar-02"><span class="submenu__kanji kanji" lang="ja">使命</span> Mission</a></li>
+              <li><a class="submenu__enlace" href="pillars.html#pilar-03"><span class="submenu__kanji kanji" lang="ja">職業</span> Profession</a></li>
+              <li><a class="submenu__enlace" href="pillars.html#pilar-04"><span class="submenu__kanji kanji" lang="ja">天職</span> Vocation</a></li>
+              <li><a class="submenu__enlace submenu__enlace--aparte" href="pillars.html#historia">History of the term</a></li>
+            </ul>
+          </li>
+          <li><a class="navegacion__enlace" href="test.html">Ikigai Test</a></li>
+          <li><a class="navegacion__enlace" href="culture.html">Culture</a></li>
+        </ul>
+      </nav>
+
+      <nav class="idiomas" aria-label="Language">
+        <a href="../es/pilares.html" hreflang="es" lang="es">
+          ES<span class="solo-lectores"> (Español)</span>
+        </a>
+        <span class="idiomas__separador" aria-hidden="true">|</span>
+        <span class="idiomas__activo" aria-current="true">
+          <span class="solo-lectores">Current language: </span>EN
+        </span>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ==================================================================
+         CABECERA DE PÁGINA
+         No lleva imagen, y es a propósito. Esta página entra de una a
+         contenido pesado, así que este bloque de texto sobre fondo limpio
+         sirve de respiro antes. Una foto acá solo agregaría ruido y peso.
+         ================================================================== -->
+    <div class="cabecera-pagina">
+      <div class="contenedor">
+
+        <nav class="migas" aria-label="Breadcrumb">
+          <ol class="migas__lista">
+            <li><a href="index.html">Home</a></li>
+            <li class="migas__separador" aria-hidden="true">/</li>
+            <li><span aria-current="page">The 4 Pillars</span></li>
+          </ol>
+        </nav>
+
+        <h1 class="cabecera-pagina__titulo">The four pillars of the diagram</h1>
+        <p class="cabecera-pagina__bajada medida-media">
+          Passion, mission, profession and vocation are not four kinds of ikigai: they are the four overlaps of the Western diagram. It is worth knowing where they came from before using them.
+        </p>
+
+      </div>
+    </div>
+
+
+    <!-- ==================================================================
+         SECCIÓN DEL DIAGRAMA
+         El diagrama a la izquierda y un índice a la derecha. El índice tiene
+         una segunda función: repite en texto la misma información que está
+         dentro del gráfico, así que quien no lo pueda ver la recibe igual.
+         ================================================================== -->
+    <section class="banda banda--con-regla" aria-labelledby="titulo-diagrama">
+      <div class="contenedor diagrama">
+
+        <div>
+          <h2 id="titulo-diagrama">The four-circle diagram</h2>
+
+          <figure class="diagrama__figura espacio-arriba-32">
+            <img src="../images/venn-ikigai.svg" width="520" height="520"
+                 alt="Diagram of four overlapping circles. The domains are what you love, what you are good at, what the world needs and what you can be paid for. The pairwise overlaps hold the four pillars: passion, mission, profession and vocation. At the centre, where all four coincide, sits ikigai.">
+          </figure>
+
+          <!-- Esta nota es la postura de todo el proyecto, y por eso va pegada al
+               diagrama y no en letra pequeña al final. El diagrama de los cuatro
+               círculos no es japonés: lo hizo Andrés Zuzunaga en 2011 sobre el
+               propósito, y en 2014 Marc Winn le cambió la palabra del centro por
+               ikigai. No lo escondo ni lo descarto, lo presento con su autor. -->
+          <aside class="diagrama__nota" id="historia" aria-labelledby="titulo-historia">
+            <h3 id="titulo-historia" class="meta">History of the term</h3>
+            <p>
+              This diagram is not Japanese in origin. Andrés Zuzunaga published it in Spanish around 2011 as a scheme about purpose, with that word at the centre. In 2014 the British blogger Marc Winn adapted it by replacing purpose with ikigai, after coming across the concept in a talk on longevity in Okinawa. Winn himself has acknowledged that his contribution was to change one word in somebody else's diagram (Winn, 2014; Kemp, 2022).
+            </p>
+            <p>
+              The difference is not a footnote. The Western scheme makes ikigai conditional on the intersection of four factors, one of them financial reward. In Japanese usage, ikigai requires neither income nor professional success. Presenting it with its authorship and its date allows it to be used for what it actually is: a useful tool for working through a career decision.
+            </p>
+          </aside>
+        </div>
+
+        <nav aria-labelledby="titulo-indice">
+          <h3 id="titulo-indice" class="solo-lectores">Index of the four pillars</h3>
+          <ul class="indice">
+
+            <li class="indice__fila">
+              <a class="indice__enlace" href="#pilar-01">
+                <span class="indice__numero">01</span>
+                <span class="indice__kanji kanji" lang="ja">情熱</span>
+                <span>Passion<br><span class="indice__texto">What you love and what you are good at</span></span>
+              </a>
+            </li>
+
+            <li class="indice__fila">
+              <a class="indice__enlace" href="#pilar-02">
+                <span class="indice__numero">02</span>
+                <span class="indice__kanji kanji" lang="ja">使命</span>
+                <span>Mission<br><span class="indice__texto">What you love and what the world needs</span></span>
+              </a>
+            </li>
+
+            <li class="indice__fila">
+              <a class="indice__enlace" href="#pilar-03">
+                <span class="indice__numero">03</span>
+                <span class="indice__kanji kanji" lang="ja">職業</span>
+                <span>Profession<br><span class="indice__texto">What you are good at and what you can be paid for</span></span>
+              </a>
+            </li>
+
+            <li class="indice__fila">
+              <a class="indice__enlace" href="#pilar-04">
+                <span class="indice__numero">04</span>
+                <span class="indice__kanji kanji" lang="ja">天職</span>
+                <span>Vocation<br><span class="indice__texto">What the world needs and what you can be paid for</span></span>
+              </a>
+            </li>
+
+          </ul>
+        </nav>
+
+      </div>
+    </section>
+
+
+    <!-- ==================================================================
+         BLOQUES DE PILAR
+         Cuatro bloques con la foto cambiando de lado. Esa alternancia es
+         wabi-sabi 侘寂 aplicado: busco una asimetría controlada y no una
+         retícula en espejo, que con cuatro bloques seguidos se volvería
+         monótona.
+         ================================================================== -->
+    <div class="marco">
+
+      <article class="bloque-pilar" id="pilar-01" aria-labelledby="titulo-pilar-01">
+        <figure class="bloque-pilar__imagen figura">
+          <img src="../images/pilar-01-pasion.webp" width="600" height="396"
+               alt="A young woman plays an acoustic guitar seated in front of a music stand, in a room with stacked books, a second guitar leaning against the wall and light from a window.">
+        </figure>
+        <div class="bloque-pilar__texto">
+          <p class="etiqueta">Pillar 01 &middot; <span class="kanji" lang="ja">情熱</span> &middot; Passion</p>
+          <h2 id="titulo-pilar-01">What you love and what you are good at</h2>
+          <p>
+            Passion appears where liking and skill coincide. It is the activity you keep up even when nobody asks for it, and which you also happen to do reasonably well. In the diagram it sits in the upper-left overlap, outside what the world asks for and outside what anyone would pay for, and that position is the warning: passion alone does not support a life.
+          </p>
+          <figure>
+            <blockquote class="cita">
+              <p>One thing that everyone with a clearly defined ikigai has in common is that they pursue their passion no matter what.</p>
+            </blockquote>
+            <figcaption class="cita__autor">Héctor García and Francesc Miralles (2016) &middot; Western popular writing, not a primary Japanese source</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="bloque-pilar" id="pilar-02" aria-labelledby="titulo-pilar-02">
+        <figure class="bloque-pilar__imagen figura">
+          <img src="../images/pilar-02-mision.webp" width="600" height="396"
+               alt="An older woman and a young woman pass a plant to each other across a wooden raised bed in a community garden between brick buildings. Behind them, two other people work among the vegetables.">
+        </figure>
+        <div class="bloque-pilar__texto">
+          <p class="etiqueta">Pillar 02 &middot; <span class="kanji" lang="ja">使命</span> &middot; Mission</p>
+          <h2 id="titulo-pilar-02">What you love and what the world needs</h2>
+          <p>
+            Mission is the overlap between your own enthusiasm and somebody else's lack. It names what you would do out of conviction and which somebody else also needs. It is the pillar most often invoked in talk about purpose, and also the one most easily left without material support, because nothing guarantees that anyone will pay for it.
+          </p>
+          <figure>
+            <blockquote class="cita">
+              <p>It has a meaning akin to having a purpose in life and a reason for living.</p>
+            </blockquote>
+            <figcaption class="cita__autor">Sone et al. (2008, p. 709)</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="bloque-pilar" id="pilar-03" aria-labelledby="titulo-pilar-03">
+        <figure class="bloque-pilar__imagen figura">
+          <img src="../images/pilar-03-profesion.webp" width="600" height="396"
+               alt="A cook in a head scarf and apron works at the stove of a narrow kitchen, surrounded by hanging pans, jars and pots. Behind him, a second cook tends another station.">
+        </figure>
+        <div class="bloque-pilar__texto">
+          <p class="etiqueta">Pillar 03 &middot; <span class="kanji" lang="ja">職業</span> &middot; Profession</p>
+          <h2 id="titulo-pilar-03">What you are good at and what you can be paid for</h2>
+          <p>
+            Profession is the skill the market recognises and pays for. It is the easiest overlap to verify, because it has an external test: somebody pays for it. It is also the one that can sustain an entire career without producing any sense of meaning, which is precisely the problem that leads many people to look the term up.
+          </p>
+          <figure>
+            <blockquote class="cita">
+              <p>Ikigai is possible without your necessarily being successful in your professional life.</p>
+            </blockquote>
+            <figcaption class="cita__autor">Ken Mogi (2017)</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="bloque-pilar" id="pilar-04" aria-labelledby="titulo-pilar-04">
+        <figure class="bloque-pilar__imagen figura">
+          <img src="../images/pilar-04-vocacion.webp" width="600" height="396"
+               alt="A teacher leans over a boy's desk to point at something in his notebook while he writes with a pencil. The other desks in the classroom are out of focus.">
+        </figure>
+        <div class="bloque-pilar__texto">
+          <p class="etiqueta">Pillar 04 &middot; <span class="kanji" lang="ja">天職</span> &middot; Vocation</p>
+          <h2 id="titulo-pilar-04">What the world needs and what you can be paid for</h2>
+          <p>
+            Vocation is the craft that answers a real need and allows you to live from it. The kanji <span class="kanji" lang="ja">天職</span> translates literally as heaven's work, the one that falls to you. In the diagram it sits outside personal liking and outside your own skill, which explains how a needed and well-paid craft can still feel alien to whoever practises it.
+          </p>
+          <figure>
+            <blockquote class="cita">
+              <p>Ikigai starts with your values. You will feel ikigai if you live in harmony with them.</p>
+            </blockquote>
+            <figcaption class="cita__autor">Nicholas Kemp (2022)</figcaption>
+          </figure>
+        </div>
+      </article>
+
+    </div>
+
+
+    <!-- ==================================================================
+         CIERRE EN ROJO
+         Cierro la página invitando al test, que es el paso natural después
+         de haber leído los cuatro pilares.
+         ================================================================== -->
+    <section class="banda banda-acento" aria-label="Invitation to the ikigai test">
+      <div class="contenedor llamado">
+        <p class="medida-media">
+          You now know what each overlap measures and where the scheme comes from. Twelve questions are enough to see which of the four weighs most in your current situation.
+        </p>
+        <a class="boton boton--inverso" href="test.html">Discover my ikigai</a>
+      </div>
+    </section>
+
+
+    <!-- ==================================================================
+         REFERENCIAS
+         Las dejé al final de la misma página y no en una sección aparte,
+         porque en la Fase 1 me propuse que cada afirmación tuviera su fuente
+         a la vista de quien la lee.
+         ================================================================== -->
+    <section class="banda" id="referencias" aria-labelledby="titulo-referencias">
+      <div class="contenedor">
+        <h2 id="titulo-referencias">References</h2>
+        <ul class="referencias espacio-arriba-32">
+          <li>García, H., & Miralles, F. (2016). <i>Ikigai: los secretos de Japón para una vida larga y feliz</i>. Ediciones Urano.</li>
+          <li>Kamiya, M. (1966). <i>Ikigai ni tsuite</i> [<span class="kanji" lang="ja">生きがいについて</span>; On the meaning of life]. Misuzu Shobō.</li>
+          <li>Kemp, N. (2022). <i>Ikigai-kan: feel a life worth living</i>. Ikigai Tribe.</li>
+          <li>Mogi, K. (2017). <i>Awakening your ikigai: how the Japanese wake up to joy and purpose every day</i>. The Experiment.</li>
+          <li>Sone, T., Nakaya, N., Ohmori, K., Shimazu, T., Higashiguchi, M., Kakizaki, M., Kikuchi, N., Kuriyama, S., & Tsuji, I. (2008). Sense of life worth living (ikigai) and mortality in Japan: Ohsaki Study. <i>Psychosomatic Medicine, 70</i>(6), 709-715. https://doi.org/10.1097/PSY.0b013e31817e7e64</li>
+          <li>Winn, M. (2014, May 14). <i>What is your ikigai?</i> The View Inside Me. https://theviewinside.me/what-is-your-ikigai/</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+
+      <div class="pie__columnas">
+
+        <div>
+          <p class="marca">IKIGAI <span class="marca__kanji kanji" lang="ja">生き甲斐</span></p>
+          <p>
+            A bilingual site about ikigai, attentive to the difference between its Japanese meaning and its Western adaptation.
+          </p>
+        </div>
+
+        <nav aria-label="Site pages">
+          <h2 class="pie__titulo">Site</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pillars.html">The 4 Pillars</a></li>
+            <li><a href="test.html">Ikigai Test</a></li>
+            <li><a href="culture.html">Culture</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="pie__titulo">Resources</h2>
+          <ul class="pie__lista">
+            <li><a href="pillars.html#historia">Origin of the diagram</a></li>
+            <li><a href="pillars.html#referencias">Site references</a></li>
+            <li><a href="culture.html">Design principles applied</a></li>
+          </ul>
+        </div>
+
+        <nav aria-label="Site language">
+          <h2 class="pie__titulo">Language</h2>
+          <ul class="pie__lista">
+            <li><a href="../es/pilares.html" hreflang="es" lang="es">Español</a></li>
+            <li><a href="pillars.html" hreflang="en" aria-current="true">English</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="pie__legal meta">
+        <p>&copy; 2026 &middot; Academic project, UNAD 213025</p>
+        <p>Content licensed under Creative Commons BY 4.0</p>
+        <p>Photographs generated with Flow (Google), 2026</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

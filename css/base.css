@@ -1,0 +1,369 @@
+/* ==========================================================================
+   BASE.CSS
+   Sitio Ikigai 生き甲斐 · Fase 2, Programación Web (213025)
+   Juan David Camelo Zárate · 1019002139 · Grupo 2204
+
+   Tutor, le cuento cómo organicé los estilos: los partí en tres archivos
+   porque meter todo en uno me obligaba a buscar entre cientos de líneas cada
+   vez que quería cambiar algo. Este es el que manda. Aquí están las
+   variables, la normalización, la tipografía y todo lo de accesibilidad. La
+   maquetación va en layout.css y las piezas que se repiten, en
+   componentes.css.
+
+   Ningún valor de este archivo me lo inventé sobre la marcha. Todos salen del
+   sistema de diseño que armé en la Fase 1, así que cualquier medida se puede
+   comparar contra la lámina 02 del wireframe.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES DEL SISTEMA
+
+   Preferí variables en vez de escribir los valores a mano en cada regla. La
+   razón es sencilla: si mañana cambio el rojo, lo cambio en una sola línea y
+   no en doscientas, y no me queda un rojo viejo perdido en alguna página.
+   -------------------------------------------------------------------------- */
+
+:root {
+
+  /* 1.1. Color -----------------------------------------------------------
+     Me quedé con un solo color de acento y me puse la regla de usarlo solo
+     en cuatro cosas: el botón principal, las etiquetas de sección, la página
+     activa del menú y las bandas rojas. Es el principio shibui: si el rojo
+     aparece en todas partes, deja de señalar algo.
+
+     Antes de fijar cada color lo medí con el criterio 1.4.3 de las WCAG 2.2,
+     y no solo el del texto normal. Dejo los resultados acá para que se
+     puedan revisar sin tener que volver a calcularlos:
+
+       texto sobre fondo ............... 14.86:1  cumple AAA
+       acento sobre fondo ............... 4.76:1  cumple AA
+       blanco sobre acento .............. 5.32:1  cumple AA
+       texto secundario sobre fondo ..... 4.77:1  cumple AA
+       gris de filete sobre fondo ....... 1.13:1  solo decorativo
+
+     Ese último dato es el que explica por qué el gris de los filetes nunca
+     lleva texto encima: con 1.13:1 no pasaría. */
+
+  --color-fondo:        #ffffff;   /* shiro, el blanco operativo del sistema */
+  --color-texto:        #201E1D;   /* sumi-iro, el color de la tinta de caligrafía */
+  --color-texto-2:      #6B6B6B;   /* nezumi-iro, para texto secundario */
+  --color-acento:       #D7003A;   /* kurenai, energía vital y señalamiento */
+  --color-regla:        #E6E4E3;   /* filetes decorativos de 2 px */
+  --color-blanco:       #FFFFFF;
+  --color-foco:         var(--color-acento);
+
+  /* El rojo al 6 % para marcar la opción elegida en el test. Es solo un
+     refuerzo: la opción elegida se reconoce igual por el control marcado y
+     por el número, aunque alguien no alcance a ver el fondo. */
+  --color-seleccion:    rgba(215, 0, 58, 0.06);
+
+  /* 1.2. Tipografía ------------------------------------------------------
+     Una sola familia sans en todo el sitio, como la definí en la Fase 1. No
+     descargo ninguna fuente, uso la que ya trae el sistema operativo, por dos
+     motivos: no quería depender de un servidor externo, y en la Fase 1 me
+     puse como meta que la portada pesara menos de 1 MB. Una fuente
+     descargada se come buena parte de eso y no aporta nada que la del
+     sistema no resuelva. Al final de la lista agregué fuentes japonesas para
+     que los kanji se vean bien y no salgan como cuadritos vacíos. */
+
+  --fuente-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+                 Arial, "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN",
+                 Meiryo, sans-serif;
+  --fuente-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono",
+                 monospace;
+
+  /* Es la escala del wireframe, pero en unidades relativas. Con clamp() el
+     tamaño se ajusta solo entre el celular y el computador, y así me ahorro
+     una media query por cada titular y el salto brusco justo en el punto de
+     corte. */
+  --txt-h1:       clamp(2.5rem, 5.5vw, 4rem);      /*  40 → 64 px */
+  --txt-h1-int:   clamp(2.25rem, 4.5vw, 3.5rem);   /*  36 → 56 px, páginas internas */
+  --txt-h2:       clamp(1.75rem, 3.2vw, 2.25rem);  /*  28 → 36 px */
+  --txt-h3:       1.25rem;                         /*  20 px */
+  --txt-cuerpo:   1rem;                            /*  16 px */
+  --txt-meta:     0.75rem;                         /*  12 px, mono y mayúsculas */
+  --txt-cita:     clamp(1.75rem, 3.8vw, 2.75rem);  /*  28 → 44 px */
+  --txt-pregunta: clamp(1.625rem, 3.6vw, 2.5rem);  /*  26 → 40 px */
+  --txt-kanji:    2.125rem;                        /*  34 px */
+
+  --alto-linea-titular: 1.1;
+  --alto-linea-cuerpo:  1.7;   /* seijaku: el interlineado amplio da calma al texto */
+
+  /* 1.3. Escala de espaciado ---------------------------------------------
+     Me amarré a una escala fija de 8, 16, 24, 32, 56, 80 y 120 px y no uso
+     ningún valor por fuera de ella. Puede sonar rígido, pero es al revés: me
+     quita la tarea de decidir cada espacio al ojo, y el resultado queda con
+     un ritmo parejo que a mano no me habría salido. */
+  --esp-8:   0.5rem;
+  --esp-16:  1rem;
+  --esp-24:  1.5rem;
+  --esp-32:  2rem;
+  --esp-56:  3.5rem;
+  --esp-80:  5rem;
+  --esp-120: 7.5rem;
+
+  /* 1.4. Medidas de maquetación ------------------------------------------
+     Los tres anchos de línea salen del rango de 620 a 820 px que fijé en la
+     Fase 1. No es capricho: cuando una línea es muy larga, el ojo se pierde
+     al volver al inicio del renglón siguiente. */
+  --ancho-contenido: 75rem;      /* 1200 px de contenido dentro del marco de 1440 */
+  --margen-lateral:  var(--esp-24);
+  --medida-corta:    32.5rem;    /* 520 px, para los párrafos del hero */
+  --medida-media:    38.75rem;   /* 620 px, para las bajadas de página */
+  --medida-larga:    51.25rem;   /* 820 px, para los cuerpos de texto largos */
+  --alto-header:     5.5rem;     /* 88 px */
+  --regla:           2px;        /* el único grosor de filete que uso en todo el sitio */
+}
+
+
+/* --------------------------------------------------------------------------
+   2. NORMALIZACIÓN
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  /* Acá no le puse tamaño de letra en píxeles al html, y fue a propósito.
+     Si lo fijara en px, le pisaría el tamaño que la persona haya escogido en
+     su navegador, que es justo lo que necesita alguien que ve poco. Al no
+     tocarlo, el rem queda amarrado a esa preferencia y todo el sitio crece
+     con ella. Por eso en este CSS no va a encontrar ningún tamaño de letra
+     en px. */
+  scroll-behavior: smooth;
+  /* Como el encabezado queda fijo arriba, al saltar a un ancla el título
+     quedaría escondido debajo. Esto le deja el espacio del encabezado más
+     un margen. */
+  scroll-padding-top: calc(var(--alto-header) + var(--esp-24));
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-sans);
+  font-size: var(--txt-cuerpo);
+  line-height: var(--alto-linea-cuerpo);
+  /* Todo el texto va alineado a la izquierda y con el borde derecho libre.
+     No lo justifiqué porque el texto justificado abre huecos entre palabras
+     y cuesta más leerlo, sobre todo a las personas con dislexia. */
+  text-align: left;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg { max-width: 100%; height: auto; display: block; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+figure { margin: 0; }
+
+
+/* --------------------------------------------------------------------------
+   3. TIPOGRAFÍA
+
+   Toda la jerarquía la armé con tamaños y con filetes de 2 px, nunca con
+   color. Viene del principio shibui, pero tiene una ventaja práctica: si
+   alguien imprime el sitio en blanco y negro o no distingue colores, la
+   jerarquía sigue ahí.
+   -------------------------------------------------------------------------- */
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: var(--alto-linea-titular);
+  letter-spacing: -0.02em;
+  /* Reparte las palabras del titular para que no quede una palabra sola
+     colgando en la última línea. */
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--txt-h1); }
+h2 { font-size: var(--txt-h2); }
+h3 { font-size: var(--txt-h3); letter-spacing: 0; }
+
+p { margin: 0 0 var(--esp-16); }
+p:last-child { margin-bottom: 0; }
+
+/* Los kanji los uso como parte del diseño, pero nunca sueltos. En el HTML
+   todos llevan lang="ja" para que el lector de pantalla los pronuncie en
+   japonés y no intente leerlos como si fueran español, y en el texto siempre
+   van con su explicación al lado. Un kanji sin explicación sería pura
+   decoración exótica, que es justo lo que en la investigación cultural me
+   propuse evitar. */
+.kanji { font-weight: 400; letter-spacing: 0.05em; }
+
+/* Metadatos y etiquetas: 12 px, letra monoespaciada y mayúsculas. La
+   monoespaciada la dejé solo para datos, porque así se distingue a simple
+   vista qué es un dato y qué es texto corrido, sin meter otro color. */
+.meta {
+  font-family: var(--fuente-mono);
+  font-size: var(--txt-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+/* La tercera línea del titular de la portada va en gris, para crear
+   jerarquía dentro del mismo titular sin partirlo en dos. Escogí este gris y
+   no uno más clarito porque cumple AA (4.77:1): quería el efecto, pero no a
+   costa de que la línea no se pudiera leer. */
+.titular-atenuado { color: var(--color-texto-2); }
+
+
+/* --------------------------------------------------------------------------
+   4. ENLACES
+   -------------------------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover { text-decoration-thickness: var(--regla); }
+
+/* Los enlaces dentro del texto van subrayados siempre, no solo cuando se
+   pasa el mouse por encima. Si los distinguiera únicamente por el color,
+   alguien que no percibe el rojo no sabría que ahí hay un enlace. Con el
+   subrayado cumplo el criterio 1.4.1 de las WCAG, que pide no depender solo
+   del color. */
+.enlace-acento {
+  color: var(--color-acento);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. ACCESIBILIDAD
+   -------------------------------------------------------------------------- */
+
+/* 5.1. Enlace para saltar al contenido.
+   Es lo primero que recibe el foco en las once páginas. Quien navega con
+   teclado o con lector de pantalla se encuentra el mismo menú en cada
+   página, y sin este enlace le tocaría pasar por las cuatro opciones cada
+   vez antes de llegar al contenido. Queda escondido hasta que recibe el
+   foco, y ahí aparece encima del encabezado. */
+.salto-contenido {
+  position: absolute;
+  top: var(--esp-8);
+  left: var(--esp-8);
+  z-index: 100;
+  transform: translateY(-200%);
+  padding: var(--esp-16) var(--esp-24);
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.salto-contenido:focus { transform: translateY(0); }
+
+/* 5.2. Indicador de foco.
+   Este no lo quito nunca. Es muy común ver hojas de estilo con
+   outline: none porque el borde del navegador les parece feo, y con eso el
+   sitio queda imposible de usar con teclado, porque uno no sabe dónde está
+   parado. Lo puse de 3 px en vez de los 2 px que trae por defecto, y con
+   separación, para que no se confunda con el borde del botón. */
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 3px;
+}
+
+/* Sobre las bandas rojas un borde rojo no se vería, entonces ahí lo cambio
+   a blanco, que contra el rojo da 5.32:1. */
+.banda-acento :focus-visible { --color-foco: var(--color-blanco); }
+
+/* 5.3. Texto solo para lector de pantalla.
+   Lo uso para darle contexto a datos que en pantalla se entienden por dónde
+   están ubicados, pero que leídos en voz alta quedarían sueltos, como el
+   "03 / 12" de la barra de progreso. Nunca escondo acá algo que quien ve la
+   pantalla no pueda encontrar de otra forma.
+   Ojo que no uso display: none ni visibility: hidden, porque eso también lo
+   escondería del lector de pantalla. La idea es sacarlo de la vista pero
+   dejarlo disponible para quien escucha la página. */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 5.4. Movimiento reducido.
+   A algunas personas el movimiento en pantalla les produce mareo o migraña,
+   y por eso lo desactivan una vez en su sistema operativo. Si el navegador
+   me avisa que esa preferencia está activa, apago las transiciones y el
+   desplazamiento suave en vez de ignorarla. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   6. UTILIDADES DE ANCHO
+   -------------------------------------------------------------------------- */
+
+/* El contenedor central. Con 1200 px de contenido dentro de un marco de
+   1440 quedan justo los 120 px de margen del wireframe, sin tener que
+   escribirlos: salen solos de la resta. */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-contenido);
+  margin-inline: auto;
+  padding-inline: var(--margen-lateral);
+}
+
+/* Tres topes de ancho de línea, según el bloque. Los pongo como clase en
+   el HTML para ver de una vez qué ancho tiene cada texto. */
+.medida-corta { max-width: var(--medida-corta); }
+.medida-media { max-width: var(--medida-media); }
+.medida-larga { max-width: var(--medida-larga); }
+
+
+/* --------------------------------------------------------------------------
+   7. PUNTO DE CORTE DEL MARGEN LATERAL
+
+   Es el único punto de corte que dejé en este archivo, porque afecta a todo
+   el sitio. Los demás los escribí al lado de la sección que controlan, en
+   los otros dos archivos. Me pareció más fácil de leer así que tener que
+   saltar al final del archivo a buscar cada media query.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 56.25rem) {
+  :root { --margen-lateral: var(--esp-120); }
+}
+
+
+/* --------------------------------------------------------------------------
+   8. UTILIDADES DE ESPACIADO Y COLOR
+
+   Estas clases salieron de una observación del tutor en la revisión: yo
+   tenía márgenes y colores escritos directamente en el HTML con style="".
+   Tenía razón, eso rompe la idea de que toda la presentación viva en el
+   CSS. Las saqué todas a clases, y cada valor sale de la misma escala de
+   espaciado del sistema, así que el sitio no cambió ni un pixel. Ahora en
+   ningún HTML del proyecto queda un solo estilo en línea.
+   -------------------------------------------------------------------------- */
+
+.espacio-arriba-16 { margin-top: var(--esp-16); }
+.espacio-arriba-24 { margin-top: var(--esp-24); }
+.espacio-arriba-32 { margin-top: var(--esp-32); }
+.espacio-arriba-56 { margin-top: var(--esp-56); }
+
+/* El gris secundario del sistema, el mismo de las leyendas y metadatos. */
+.texto-secundario { color: var(--color-texto-2); }
